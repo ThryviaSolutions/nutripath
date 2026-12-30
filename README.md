@@ -1,12 +1,12 @@
 # NutriPath
 
-**Coaching & Clinical Platform** — applicazione locale privata per nutrizionisti sportivi.
+**Coaching & Clinical Platform** — applicazione locale per nutrizionisti sportivi.
 
 ## ▶ Avvia NutriPath
 
 **[Apri / scarica index.html](index.html)** — poi apri il file scaricato nel browser: compare la schermata di login di NutriPath.
 
-> GitHub non esegue le pagine HTML dentro una repository privata: il link qui sopra porta al file `index.html`, da scaricare e aprire in locale. I dati restano salvati nel browser del dispositivo usato.
+> GitHub non esegue le pagine HTML dentro la repository: il link qui sopra porta al file `index.html`, da scaricare e aprire in locale. I dati restano salvati nel browser del dispositivo usato.
 
 ## Contenuto
 
