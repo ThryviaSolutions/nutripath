@@ -178,6 +178,14 @@ details.faq summary{cursor:pointer;font-weight:700;min-height:34px;padding-top:6
 .acct-user{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 12px;font-size:13.5px}
 .acct-user .dot{width:9px;height:9px;border-radius:99px;background:var(--accent);flex:0 0 9px}
+.demobadge{display:inline-block;background:#d98e2b;color:#231600;font-weight:900;letter-spacing:.14em;
+  border-radius:8px;padding:3px 10px;font-size:12px;vertical-align:middle}
+#side .demobadge{margin:0 10px 4px;text-align:center}
+.demobanner{background:repeating-linear-gradient(45deg,#fdf3e0,#fdf3e0 16px,#fbe9c8 16px,#fbe9c8 32px);
+  border:2px solid #d98e2b;color:#5c3d05;border-radius:14px;padding:12px 16px;margin-bottom:16px;
+  font-weight:700;font-size:14.5px}
+body.dark .demobanner{background:repeating-linear-gradient(45deg,#33290f,#33290f 16px,#3d3112 16px,#3d3112 32px);color:#f3d9a4}
+.demobanner .demobadge{margin-right:8px}
 @media (max-width:900px){
   #side{display:none}
   #side.open{display:flex;position:fixed;z-index:60;left:0;top:0;box-shadow:var(--shadow)}
@@ -248,9 +256,10 @@ details.faq summary{cursor:pointer;font-weight:700;min-height:34px;padding-top:6
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
   <div class="logocard"><img data-logo alt="NutriPath"></div>
+  <span class="demobadge" data-demo-badge style="display:none">DEMO</span>
   <div class="grow"></div>
   <button class="iconbtn" onclick="toggleTheme()" id="themebtn-m" aria-label="Tema chiaro/scuro"></button>
-  <button class="iconbtn" onclick="doLogout()">Esci</button>
+  <button class="iconbtn" id="logoutbtn-m" onclick="doLogout()">Esci</button>
 </div>
 <div id="app">
   <nav id="side" aria-label="Navigazione principale"></nav>
@@ -327,6 +336,17 @@ function sha256Hex(str){
 }
 var AUTH_SALT="NutriPath::auth::v1::";
 var AUTH_KEY="nutripathAuthV1";
+/* Modalità DEMO: solo versione web pubblica (*.github.io) o ?demo=1 per test.
+   In demo niente login/registrazione e dati esempio in chiave separata.
+   Installabile (127.0.0.1/localhost/file) invariata: registrazione + login. */
+var NP_DEMO=(/(^|\.)github\.io$/i.test(location.hostname)||/[?&]demo=1(&|$)/.test(location.search));
+function demoBadge(){return NP_DEMO?' <span class="demobadge">DEMO</span>':""}
+function demoBannerHtml(){
+  return NP_DEMO?'<div class="demobanner" role="note"><span class="demobadge">DEMO</span>'
+    +'VERSIONE DEMO — senza login, con dati di esempio fittizi. I dati sono salvati solo in questo browser: '
+    +'non usarla per clienti reali. Per il lavoro vero usa la versione installabile NutriPath per Windows '
+    +'(registrazione, login e dati in C:\\Programmi\\NutriPath\\dati).</div>':"";
+}
 
 /* nutripath-data-bridge v1: se NutriPath è servita dall'exe locale,
    stato e credenziali (hash) vivono nel file dati/nutripath-dati.json
@@ -365,11 +385,13 @@ try{
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")npFlushPersist()});
 }catch(e){}
 function npStorageLabel(){
+  if(NP_DEMO)return "VERSIONE DEMO: dati di esempio salvati solo in questo browser (chiave demo separata). Non usare per clienti reali: per il lavoro vero usa la versione installabile con login.";
   return NP_BRIDGE.active
     ? "Dati salvati in: cartella dati dell'installazione (dati/nutripath-dati.json, con backup automatici in backup/). Il browser ne conserva solo una copia di riserva."
     : "Dati salvati in: browser (memoria locale di questo browser). Avvia NutriPath dall'exe installato per salvarli in file nella cartella di installazione.";
 }
 function bridgeInit(){
+  if(NP_DEMO)return Promise.resolve(false);
   var host=location.hostname;
   if(!/^https?:$/.test(location.protocol)||(host!=="127.0.0.1"&&host!=="localhost"&&host!=="::1")){
     return Promise.resolve(false);
@@ -484,7 +506,7 @@ function factoryReset(){
     });
   });
 }
-function isAuthed(){return NP_SESSION===true}
+function isAuthed(){return NP_DEMO||NP_SESSION===true}
 function togglePw(id,btn){
   var inp=$(id);if(!inp)return;
   var show=inp.type==="password";inp.type=show?"text":"password";
@@ -514,6 +536,7 @@ function doLogin(ev){
   return false;
 }
 function doLogout(){
+  if(NP_DEMO){toast("Versione DEMO senza login: non c'è una sessione da chiudere");return}
   NP_SESSION=false;
   document.body.classList.remove("authed");
   $("main").innerHTML="";$("side").innerHTML="";$("printarea").innerHTML="";
@@ -534,6 +557,7 @@ function changePassword(){
   toast("Password aggiornata: dal prossimo accesso usa la nuova");
 }
 function viewAccount(){
+  if(NP_DEMO)return viewAccountDemo();
   var rec=authRecord()||{};
   return '<div class="pagehead"><div><h1>Impostazioni e account</h1><p class="muted">Profilo, sicurezza, dati e backup.</p></div></div>'
     +'<div class="grid g2">'
@@ -617,7 +641,7 @@ var FOOD_SEED=[
 function seedFoods(){return FOOD_SEED.map(function(f,i){return{id:"f"+i,name:f[0],kcal:f[1],p:f[2],c:f[3],g:f[4],fib:f[5],tags:f[6],custom:false}})}
 
 /* ============ stato iniziale (vuoto) ============ */
-var LS_KEY="nutripathV1";
+var LS_KEY=NP_DEMO?"nutripathDemoV1":"nutripathV1";
 function fid(name){var f=FOOD_SEED.findIndex(function(x){return x[0]===name});return "f"+f}
 function item(name,grams,locked){return{id:uid(),foodId:fid(name),grams:grams,locked:!!locked,alts:[]}}
 function meal(name,items){return{id:uid(),name:name,items:items||[],altMeals:[]}}
@@ -638,6 +662,90 @@ function ensureStateShape(){
   if(!Array.isArray(S.foods)||!S.foods.length)S.foods=seedFoods();
 }
 var S;
+
+/* ============ dati di esempio SOLO per la versione web DEMO ============ */
+function demoState(){
+  var st=emptyState();
+  st.studio.name="NutriPath DEMO";
+  var c1={id:"demo-c1",name:"Giulia Esempio (DEMO)",codiceFiscale:"",luogoNascita:"",provinciaNascita:"",regioneNascita:"",
+    email:"giulia.esempio@demo.invalid",phone:"",birth:"1994-05-12",sex:"F",height:168,weight:64.2,bf:23.5,
+    sport:"Corsa (DEMO)",goal:"Ricomposizione corporea (esempio)",allergies:"",exclusions:"lattosio",
+    notes:"Cliente fittizio della versione DEMO: esplora cartella, misurazioni e piano, poi ripristina i dati demo da Impostazioni.",
+    files:[],followUp:addDays(todayISO(),5),programEnd:addDays(todayISO(),60)};
+  var c2={id:"demo-c2",name:"Marco Esempio (DEMO)",codiceFiscale:"",luogoNascita:"",provinciaNascita:"",regioneNascita:"",
+    email:"marco.esempio@demo.invalid",phone:"",birth:"1989-10-03",sex:"M",height:180,weight:82.4,bf:16.8,
+    sport:"Palestra (DEMO)",goal:"Aumento massa magra (esempio)",allergies:"",exclusions:"",
+    notes:"Cliente fittizio della versione DEMO.",files:[],followUp:addDays(todayISO(),12),programEnd:addDays(todayISO(),75)};
+  st.clients=[c1,c2];
+  function meas(cid,daysAgo,w,bf,waist,extra){
+    var m={id:uid(),clientId:cid,date:addDays(todayISO(),-daysAgo),weight:w,height:cid==="demo-c1"?168:180,
+      bf:bf,water:cid==="demo-c1"?52.1:58.4,neck:cid==="demo-c1"?32:39,shoulders:cid==="demo-c1"?102:118,
+      chest:cid==="demo-c1"?88:102,waist:waist,abdomen:waist+3,hips:cid==="demo-c1"?96:98,
+      armR:cid==="demo-c1"?27:36,armL:cid==="demo-c1"?26.6:35.4,forearmR:cid==="demo-c1"?23:29,forearmL:cid==="demo-c1"?22.7:28.6,
+      thighR:cid==="demo-c1"?54:60,thighL:cid==="demo-c1"?53.4:59.2,calfR:cid==="demo-c1"?35:39,calfL:cid==="demo-c1"?34.6:38.5,
+      skinfold:cid==="demo-c1"?72:58,bpSys:118,bpDia:76,hr:62,notes:"Rilevazione di esempio (DEMO)"};
+    if(extra)Object.keys(extra).forEach(function(k){m[k]=extra[k]});
+    return m;
+  }
+  st.measurements=[
+    meas("demo-c1",90,68.0,26.4,78),meas("demo-c1",60,66.8,25.6,76.2),
+    meas("demo-c1",30,65.4,24.5,74.1),meas("demo-c1",2,64.2,23.5,72.4),
+    meas("demo-c2",75,80.1,18.2,86),meas("demo-c2",40,81.3,17.4,84.6),
+    meas("demo-c2",5,82.4,16.8,83.8)
+  ];
+  st.plans=[{id:"demo-p1",name:"Piano di esempio (DEMO) — Giulia",clientId:"demo-c1",isTemplate:false,updated:todayISO(),days:[
+    {id:uid(),name:"Giornata allenamento",type:"allenamento",week:[true,false,true,false,true,false,false],meals:[
+      meal("Colazione",[item("Avena (fiocchi)",60),item("Yogurt greco 0%",170),item("Banana",100),item("Mandorle",15)]),
+      meal("Pranzo",[item("Pasta di semola (cruda)",90),item("Petto di pollo",150),item("Zucchine",200),item("Olio extravergine d'oliva",10)]),
+      meal("Spuntino",[item("Skyr",150),item("Mela",150)]),
+      meal("Cena",[item("Salmone",150),item("Patate",250),item("Broccoli",200),item("Olio extravergine d'oliva",10)])
+    ]},
+    {id:uid(),name:"Giornata riposo",type:"riposo",week:[false,true,false,true,false,true,true],meals:[
+      meal("Colazione",[item("Pane integrale",60),item("Uova intere",100),item("Arancia",150)]),
+      meal("Pranzo",[item("Riso basmati (crudo)",80),item("Tonno al naturale",120),item("Insalata mista",150),item("Olio extravergine d'oliva",10)]),
+      meal("Cena",[item("Tofu",150),item("Quinoa (cruda)",70),item("Spinaci",200)])
+    ]}
+  ]}];
+  st.appointments=[
+    {id:uid(),clientId:"demo-c1",date:todayISO(),time:"10:00",type:"Controllo",duration:45,notes:"Appuntamento di esempio (DEMO)"},
+    {id:uid(),clientId:"demo-c2",date:addDays(todayISO(),3),time:"17:30",type:"Misure antropometriche",duration:30,notes:"Esempio DEMO"}
+  ];
+  st.invoices=[{id:uid(),number:"DEMO-001",clientId:"demo-c1",date:addDays(todayISO(),-7),
+    items:[{desc:"Consulenza nutrizionale (esempio DEMO, non valida)",qty:1,price:60}],iva:0,status:"emessa"}];
+  st.phases=[{id:uid(),clientId:"demo-c1",name:"Fase di esempio (DEMO)",from:addDays(todayISO(),-30),to:addDays(todayISO(),30),
+    kcal:2100,p:140,c:240,g:65,water:2.2,salt:5,expenditure:2350,color:"#087f5b",notes:"Fase fittizia della DEMO"}];
+  return st;
+}
+function resetDemoData(){
+  if(!NP_DEMO)return;
+  askConfirm("Ripristinare i dati di esempio della DEMO? Le modifiche fatte in questa demo verranno sostituite dai dati fittizi iniziali.",function(){
+    var theme=S?S.theme:"light";
+    S=demoState();S.theme=theme;save();
+    UI.view="dashboard";UI.clientId=null;UI.openPlans=["demo-p1"];UI.activePlan="demo-p1";UI.invoiceId=null;UI.moduleFill=null;UI.measEditId=null;
+    render();toast("Dati DEMO ripristinati");
+  });
+}
+function viewAccountDemo(){
+  return '<div class="pagehead"><div><h1>Impostazioni DEMO'+demoBadge()+'</h1>'
+    +'<p class="muted">Versione web di prova, senza login.</p></div></div>'
+    +'<div class="grid g2">'
+    +'<section class="card"><h2>Versione DEMO</h2>'
+    +'<p class="small">Questa è la <strong>versione DEMO</strong> di NutriPath: entra senza account, con clienti e dati '
+    +'di esempio completamente fittizi. Serve a esplorare l\'interfaccia e le funzioni.</p>'
+    +'<p class="small"><strong>Non usarla per clienti reali</strong>: i dati restano solo in questo browser, '
+    +'senza login e senza backup automatici, e possono sparire cancellando i dati di navigazione.</p>'
+    +'<p class="small muted">La versione vera è quella <strong>installabile per Windows</strong>: registrazione al primo avvio, '
+    +'login a ogni avvio e dati in file in C:\\Programmi\\NutriPath\\dati, con backup automatici.</p>'
+    +'<div class="row"><button class="btn" onclick="resetDemoData()">Ripristina dati demo</button>'
+    +'<button class="btn soft" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+'</button></div></section>'
+    +'<section class="card"><h2>Dati e backup DEMO</h2>'
+    +'<p class="small"><strong>'+esc(npStorageLabel())+'</strong></p>'
+    +'<div class="row"><button class="btn soft" onclick="exportJSON()">Esporta backup JSON DEMO</button>'
+    +'<button class="btn soft" onclick="document.getElementById(\'importfile\').click()">Importa backup JSON</button></div>'
+    +'<p class="small muted" style="margin-top:12px">Nessun account, nessuna password: in DEMO non c\'è nulla da proteggere. '
+    +'Per azzerare le prove usa “Ripristina dati demo”.</p>'
+    +'</section></div>';
+}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){if(!NP_BRIDGE.active)toast("Salvataggio non riuscito: spazio locale pieno (foto troppo grandi?)")}npSchedulePersist()}
 function load(){
   if(NP_FILE_STATE){S=NP_FILE_STATE;ensureStateShape();migrateClients();migrateBranding();return}
@@ -645,7 +753,7 @@ function load(){
     var raw=localStorage.getItem(LS_KEY);
     if(raw){S=JSON.parse(raw);ensureStateShape();migrateClients();migrateBranding();return}
   }catch(e){}
-  S=emptyState();save();
+  S=NP_DEMO?demoState():emptyState();save();
 }
 function migrateBranding(){
   if(S.studio){
@@ -864,19 +972,24 @@ var NAV=[
       ["funzioni","Guida e FAQ",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1M12 17h.01"/>']]]
 ];
 function renderNav(){
-  var h='<div class="logocard"><img data-logo alt="NutriPath — Coaching &amp; Clinical Platform"></div><div class="tag">Coaching &amp; Clinical Platform · sul tuo dispositivo</div>';
+  var h='<div class="logocard"><img data-logo alt="NutriPath — Coaching &amp; Clinical Platform"></div>'
+    +(NP_DEMO?'<span class="demobadge">DEMO</span><div class="tag">VERSIONE DEMO senza login · dati di esempio, solo in questo browser</div>'
+             :'<div class="tag">Coaching &amp; Clinical Platform · sul tuo dispositivo</div>');
   NAV.forEach(function(sec){
     if(sec[0])h+='<div class="navsec">'+sec[0]+"</div>";
     sec[1].forEach(function(n){
-      h+='<button class="navbtn'+(UI.view===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')">'+icon(n[2])+n[1]+"</button>";
+      h+='<button class="navbtn'+(UI.view===n[0]?" on":"")+'" onclick="go(\''+n[0]+'\')">'+icon(n[2])+(NP_DEMO&&n[0]==="account"?"Impostazioni DEMO":n[1])+"</button>";
     });
   });
   h+='<div class="foot">'
-    +'<div class="acct-user"><span class="dot"></span><span>'+esc((authRecord()&&authRecord().name)||"Professionista")+' collegato</span></div>'
+    +(NP_DEMO
+      ?'<div class="acct-user"><span class="dot"></span><span><strong>DEMO</strong> senza login · dati di esempio</span></div>'
+      :'<div class="acct-user"><span class="dot"></span><span>'+esc((authRecord()&&authRecord().name)||"Professionista")+' collegato</span></div>')
     +'<button class="btn soft sm" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+"</button>"
     +'<button class="btn soft sm" onclick="exportJSON()">Esporta dati (JSON)</button>'
     +'<button class="btn soft sm" onclick="document.getElementById(\'importfile\').click()">Importa dati (JSON)</button>'
-    +'<button class="btn sm" onclick="doLogout()">Esci</button>'
+    +(NP_DEMO?'<button class="btn sm" onclick="resetDemoData()">Ripristina dati demo</button>'
+             :'<button class="btn sm" onclick="doLogout()">Esci</button>')
     +'<div class="small muted" style="padding:2px 4px">'+esc(npStorageLabel())+'</div>'
     +"</div>";
   $("side").innerHTML=h;applyLogos();
@@ -889,7 +1002,7 @@ function applyTheme(){if(!S)return;document.body.classList.toggle("dark",S.theme
 function exportJSON(){
   var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="nutripath-backup-"+todayISO()+".json";a.click();
+  a.download=(NP_DEMO?"nutripath-DEMO-backup-":"nutripath-backup-")+todayISO()+".json";a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   toast("Backup JSON scaricato");
 }
@@ -913,6 +1026,7 @@ function render(){
   else if(v==="account")m.innerHTML=viewAccount();
   else if(v==="funzioni")m.innerHTML=viewFaq();
   else m.innerHTML=viewDashboard();
+  if(NP_DEMO)m.innerHTML=demoBannerHtml()+m.innerHTML;
   applyLogos();
 }
 /* ============ guida rapida ============ */
@@ -930,7 +1044,7 @@ function viewDashboard(){
     +'<div class="row"><button class="btn" onclick="addClient()">Nuovo cliente</button><button class="btn soft" onclick="go(\'agenda\')">Agenda</button></div></div>';
   if(!S.clients.length){
     h+='<section class="hero"><div class="logocard hero-logo"><img data-logo alt="NutriPath"></div>'
-      +'<h1>Benvenuto in NutriPath</h1><p>Il tuo studio è vuoto e pronto: crea il primo cliente, registra le misurazioni corporee e costruisci il primo piano alimentare. Nessun dato di esempio, solo il tuo lavoro.</p>'
+      +'<h1>Benvenuto in NutriPath'+(NP_DEMO?" DEMO":"")+'</h1><p>Il tuo studio è vuoto e pronto: crea il primo cliente, registra le misurazioni corporee e costruisci il primo piano alimentare. Nessun dato di esempio, solo il tuo lavoro.</p>'
       +'<div class="row"><button class="btn" onclick="addClient()">Crea il primo cliente</button>'
       +'<button class="btn ghost" onclick="go(\'funzioni\')">Guida rapida</button></div></section>'
       +'<div class="grid g3">'
@@ -2179,7 +2293,8 @@ function planPrintHtml(plan){
   var ps=S.printSettings,client=byId(S.clients,plan.clientId);
   var h='<div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid '+esc(ps.color)+';padding-bottom:10px;margin-bottom:14px">'
     +'<img src="'+LOGO_SRC+'" alt="NutriPath" style="height:56px;width:auto;max-width:240px;object-fit:contain">' 
-    +"<div><div style=\"font-size:20px;font-weight:800\">"+esc(S.studio.name)+"</div>"
+    +"<div><div style=\"font-size:20px;font-weight:800\">"+esc(S.studio.name)+(NP_DEMO?' <span style="background:#d98e2b;color:#231600;border-radius:6px;padding:1px 8px;font-size:13px;letter-spacing:.12em">DEMO</span>':"")+"</div>"
+    +(NP_DEMO?'<div style="color:#8a5a00;font-weight:700">VERSIONE DEMO — piano di esempio, dati fittizi, non usare per clienti reali</div>':"")
     +'<div style="color:#555">'+esc(plan.name)+(client?" · "+esc(client.name):"")+" · "+fmtDate(todayISO())+"</div></div></div>";
   plan.days.forEach(function(day){
     var dt=dayTotals(day);
@@ -2444,7 +2559,8 @@ function printInvoice(id){
   var inv=byId(S.invoices,id),client=byId(S.clients,inv.clientId);
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:3px solid '+esc(S.printSettings.color)+';padding-bottom:10px">'
     +'<img src="'+LOGO_SRC+'" alt="NutriPath" style="height:52px;width:auto;max-width:220px;object-fit:contain">'
-    +"<div style=\"flex:1\"><div style=\"font-size:20px;font-weight:800\">"+esc(S.studio.name)+"</div>"
+    +"<div style=\"flex:1\"><div style=\"font-size:20px;font-weight:800\">"+esc(S.studio.name)+(NP_DEMO?' <span style="background:#d98e2b;color:#231600;border-radius:6px;padding:1px 8px;font-size:13px;letter-spacing:.12em">DEMO</span>':"")+"</div>"
+    +(NP_DEMO?'<div style="color:#8a5a00;font-weight:700">VERSIONE DEMO — fattura di esempio, NON valida</div>':"")
     +'<div style="color:#555">Fattura '+esc(inv.number)+" del "+fmtDate(inv.date)+"</div></div>"
     +'<div style="text-align:right"><strong>'+esc(client?client.name:"")+"</strong>"
     +(client&&client.email?'<div style="color:#555">'+esc(client.email)+"</div>":"")+"</div></div>"
@@ -2454,12 +2570,14 @@ function printInvoice(id){
     +"</table>"
     +'<div style="text-align:right;margin-top:14px">Imponibile: '+eur(invoiceSubtotal(inv))+"<br>IVA "+inv.iva+"%: "+eur(invoiceTotal(inv)-invoiceSubtotal(inv))
     +'<br><strong style="font-size:18px">Totale: '+eur(invoiceTotal(inv))+"</strong></div>"
-    +'<p style="color:#666;font-size:12px;margin-top:24px">Documento generato dal registro locale dello studio.</p>';
+    +'<p style="color:#666;font-size:12px;margin-top:24px">'+(NP_DEMO?"Documento DEMO di esempio, senza alcun valore fiscale. ":"")+'Documento generato dal registro locale dello studio.</p>';
   doPrint(h);
 }
 /* ============ funzioni e FAQ ============ */
 function viewFaq(){
-  var items=[
+  var items=(NP_DEMO?[
+    ["Questa è la versione DEMO","Sì: la versione web di NutriPath è una DEMO senza login, con clienti e dati di esempio fittizi salvati solo in questo browser. Non usarla per clienti reali. La versione vera è quella installabile per Windows: registrazione al primo avvio, login a ogni avvio, dati in file in C:\\Programmi\\NutriPath\\dati con backup automatici. Da Impostazioni DEMO puoi ripristinare i dati di esempio in qualsiasi momento."]
+  ]:[]).concat([
     ["Come inizio?","Al primo avvio crei il tuo account scegliendo nome utente e password. Poi crea il primo cliente dalla Dashboard o da Clienti, registra le misurazioni corporee nella sua cartella e costruisci il piano da Piani alimentari. Non ci sono dati di esempio: lo studio parte vuoto."],
     ["Come funziona l'accesso?","Non esistono credenziali predefinite. Al primo avvio ti registri tu; a ogni nuovo avvio o ricaricamento NutriPath chiede nome utente e password. Nome utente e password sono conservati solo come hash (impronta SHA-256 con salt). È una protezione locale dell'interfaccia: chi ha accesso fisico al computer può aggirarla, per una protezione vera servono account su server o cifratura."],
     ["Ho dimenticato la password","Non c'è recupero password. Se sei già dentro, cambiala da Impostazioni e account. Se sei fuori, puoi solo azzerare NutriPath con il reset di fabbrica perdendo i dati, oppure ripristinare un backup JSON esportato in precedenza su una installazione azzerata."],
@@ -2470,7 +2588,7 @@ function viewFaq(){
     ["Agenda, fatture e libreria","Agenda locale degli appuntamenti, registro fatture locale con voci, IVA, stato e stampa, libreria di documenti e modelli. Nessuna sincronizzazione esterna e nessun invio automatico."],
     ["Stampa e PDF","Da Stampa e PDF scegli piano, orientamento e impaginazione, poi Stampa / salva PDF. Il report del cliente include misurazioni e progressi."],
     ["Backup, spostamento, reset","Esporta backup JSON da Impostazioni e account per spostare o proteggere i dati; Importa li ripristina. Nella versione installabile puoi anche copiare l'intera cartella di installazione. Il reset di fabbrica, in Impostazioni, cancella account e dati e riporta alla registrazione iniziale."]
-  ];
+  ]);
   return '<div class="pagehead"><div><h1>Guida e FAQ</h1><p class="muted">Come funziona NutriPath, in breve.</p></div></div>'
     +items.map(function(it){
       return '<details class="faq"><summary>'+esc(it[0])+'</summary><p class="small" style="margin-top:8px">'+esc(it[1])+'</p></details>';
@@ -2511,9 +2629,18 @@ function startApp(){
   render();
 }
 applyLogos();
-bridgeInit().then(function(){
-  showAuthForms();
-});
+if(NP_DEMO){
+  document.title="NutriPath DEMO — Coaching & Clinical Platform";
+  var badges=document.querySelectorAll("[data-demo-badge]");
+  for(var bi=0;bi<badges.length;bi++)badges[bi].style.display="";
+  var lb=$("logoutbtn-m");if(lb)lb.style.display="none";
+  startApp();
+  toast("VERSIONE DEMO senza login: dati di esempio, non usare per clienti reali");
+}else{
+  bridgeInit().then(function(){
+    showAuthForms();
+  });
+}
 </script>
 </body>
 </html>

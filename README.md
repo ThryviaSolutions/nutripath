@@ -1,33 +1,41 @@
-# NutriPath
+# NutriPath DEMO — Coaching & Clinical Platform
 
-**Coaching & Clinical Platform** — piattaforma locale per nutrizionisti sportivi:
-cartelle cliente, misurazioni corporee, piani alimentari, calcoli, agenda,
-report e fatturazione locale. Nessun dato cliente viene inviato online.
+Piattaforma per nutrizionisti sportivi: cartelle cliente, misurazioni
+corporee, piani alimentari, calcoli, agenda, report e fatturazione locale.
 
-## ▶ Apri NutriPath (versione web)
+## ▶ NutriPath DEMO (versione web, senza login)
 
 **[https://sciascillo.github.io/nutripath/](https://sciascillo.github.io/nutripath/)**
 
-Al primo avvio crei il tuo account (nome utente e password scelti da te);
-a ogni accesso ti verranno chiesti. Nella versione web i dati restano nella
-memoria locale di quel browser: esporta regolarmente il backup JSON da
-*Impostazioni e account*.
+La versione web è una **DEMO**: si apre subito, **senza login e senza
+registrazione**, con clienti e dati di esempio completamente fittizi per
+esplorare tutte le funzioni. I dati della DEMO restano solo nella memoria
+locale di quel browser e **non va usata per clienti reali**. Da
+*Impostazioni DEMO* puoi ripristinare i dati di esempio in qualsiasi momento.
 
-## 💻 Versione installabile (Windows)
+## 💻 NutriPath installabile (Windows) — la versione vera
 
-Scarica **[NutriPath-installazione.zip](NutriPath-installazione.zip)**, estrailo e lancia
-**`Installa-in-Programmi.bat`**: installa NutriPath in
-`C:\Programmi\NutriPath` con collegamenti Desktop e menu Start.
-I dati stanno in file (`dati\nutripath-dati.json`) con backup automatici
-datati in `backup\`, e l'app si aggiorna da sola da questa repository
-a ogni avvio.
+Scarica **[NutriPath-Setup.exe](NutriPath-Setup.exe)** e fai doppio clic:
+l'installer chiede i permessi di amministratore (UAC) e installa NutriPath
+in `C:\Programmi\NutriPath` con collegamenti su Desktop e menu Start e
+disinstallazione da *Impostazioni Windows*.
+
+Al primo avvio **crei tu il tuo account** (nome utente e password scelti da
+te); a ogni avvio ti verranno chiesti. I dati stanno in file
+(`dati\nutripath-dati.json`) con backup automatici datati in `backup\`, e
+l'app si aggiorna da sola da questa repository a ogni avvio. Reinstallando
+o aggiornando, dati e backup esistenti vengono conservati.
+
+In alternativa resta disponibile lo zip
+**[NutriPath-installazione.zip](NutriPath-installazione.zip)** (cartella
+portable con `Installa-in-Programmi.bat`).
 
 Istruzioni complete per entrambe le versioni:
 **[ISTRUZIONI-INSTALLAZIONE.md](ISTRUZIONI-INSTALLAZIONE.md)**
 
 ## Funzioni
 
-- **Dashboard** con onboarding guidato e studio vuoto al primo avvio
+- **Dashboard** con agenda, follow-up e scadenze
 - **Clienti**: anagrafica con autocompilazione da codice fiscale, obiettivo,
   allergie, esclusioni, file, appuntamenti e fatture collegate
 - **Misurazioni corporee** per cliente: peso, altezza, BMI automatico, massa
@@ -44,13 +52,16 @@ Istruzioni complete per entrambe le versioni:
 - **Fasi e percorso**, **moduli** compilati in studio, **report** con grafici
   e foto progressi, **agenda** locale, **libreria**, **fatture** locali con
   stampa, **stampa/PDF** dei piani, tema chiaro/scuro
-- **Account locale**: registrazione al primo avvio, login a ogni avvio,
-  cambio nome utente/password, export/import backup JSON, reset di fabbrica
+- **Installabile**: registrazione al primo avvio, login a ogni avvio, dati
+  in file con backup automatici, export/import JSON, reset di fabbrica
+- **Web DEMO**: nessun login, dati di esempio fittizi solo nel browser,
+  ripristino dati demo da Impostazioni
 
 ## Contenuto della repository
 
-- `index.html` — l'applicazione completa in un unico file (versione web e
-  sorgente degli aggiornamenti automatici della versione installabile)
+- `index.html` — l'applicazione completa in un unico file (versione web DEMO
+  e sorgente degli aggiornamenti automatici della versione installabile)
+- `NutriPath-Setup.exe` — installer Windows (modo principale di installazione)
+- `NutriPath-installazione.zip` — pacchetto alternativo portable/installabile
 - `logo.png` — logo NutriPath
-- `ISTRUZIONI-INSTALLAZIONE.md` — istruzioni versione installabile e web
-- `NutriPath-installazione.zip` — pacchetto installabile Windows (exe con logo, installer per C:\Programmi\NutriPath, cartelle dati/backup/app/log)
+- `ISTRUZIONI-INSTALLAZIONE.md` — istruzioni versione installabile e web DEMO
