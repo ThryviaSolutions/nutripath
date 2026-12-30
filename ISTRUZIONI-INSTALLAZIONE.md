@@ -155,7 +155,11 @@ confonderlo con i backup veri.
 web DEMO per mostrare NutriPath o fare prove senza toccare i dati veri.
 
 ## 4. Funzioni principali
-Dashboard, cartelle cliente con autocompilazione da codice fiscale,
+Dashboard, cartelle cliente con autocompilazione da codice fiscale (il nuovo
+cliente viene creato solo premendo **Salva cliente** in fondo alla scheda, con
+messaggio «Cliente salvato con successo»; annullando non resta nessun cliente
+vuoto, e le modifiche a un cliente esistente si confermano con **Salva
+modifiche**),
 **misurazioni corporee** complete (peso, BMI, massa grassa/magra,
 circonferenze, storico, grafici, confronto prima/ultima), editor piani con
 giornate multiple indipendenti (nuova giornata vuota), copia alimenti tra pasti/giornate, alternative nominate per ogni pasto, gruppi, modelli, suggeritore e Bilancia

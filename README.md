@@ -39,7 +39,7 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 ### Cosa fa NutriPath
 
 - **Dashboard** con agenda del giorno, follow-up e scadenze
-- **Clienti**: anagrafica con autocompilazione da codice fiscale (data e luogo di nascita, sesso, età, validazione e generazione del codice), obiettivo, allergie, esclusioni, file, appuntamenti e fatture collegate
+- **Clienti**: anagrafica con autocompilazione da codice fiscale (data e luogo di nascita, sesso, età, validazione e generazione del codice), obiettivo, allergie, esclusioni, file, appuntamenti e fatture collegate; il nuovo cliente viene creato solo premendo **Salva cliente** (con messaggio «Cliente salvato con successo»), le modifiche con **Salva modifiche**
 - **Misurazioni corporee** per cliente: peso, altezza, BMI automatico, massa grassa/magra, acqua, circonferenze complete, pliche, pressione e frequenza facoltative; storico per data, grafici peso/BF/vita, confronto prima/ultima rilevazione e variazioni
 - **Piani alimentari**: giornate multiple indipendenti (allenamento, riposo, turni; una nuova giornata nasce vuota), copia alimenti tra pasti e giornate, alternative nominate per ogni pasto a schede (quella attiva conta nei totali), gruppi e pasti ricorrenti, modelli, suggeritore e Bilancia Smart verso obiettivo kcal/macro
 - **Alimenti**: database locale con ricerca, alimenti personalizzati e segnalazione automatica delle esclusioni del cliente
@@ -82,7 +82,7 @@ Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md
 ### What NutriPath does
 
 - **Dashboard** with today's schedule, follow-ups and deadlines
-- **Clients**: records with Italian tax-code (codice fiscale) auto-fill (date and place of birth, sex, age, validation and code generation), goals, allergies, exclusions, files, linked appointments and invoices
+- **Clients**: records with Italian tax-code (codice fiscale) auto-fill (date and place of birth, sex, age, validation and code generation), goals, allergies, exclusions, files, linked appointments and invoices; a new client is created only when you press **Save client** (with a “Client saved successfully” message), edits with **Save changes**
 - **Body measurements** per client: weight, height, automatic BMI, fat/lean mass, body water, full circumferences, skinfolds, optional blood pressure and heart rate; dated history, weight/body-fat/waist charts, first-vs-last comparison and changes
 - **Meal plans**: independent day types (training, rest, shifts; a new day starts empty), copy foods between meals and days, named alternatives for every meal as tabs (the active one counts in the totals), recurring groups and meals, templates, a suggester and Smart Scale towards kcal/macro targets
 - **Foods**: local database with search, custom foods and automatic flagging of each client's exclusions
