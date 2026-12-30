@@ -161,9 +161,12 @@ circonferenze, storico, grafici, confronto prima/ultima), editor piani con
 giornate multiple, alternative, gruppi, modelli, suggeritore e Bilancia
 Smart, database alimenti, calcoli e formule, fasi del percorso, moduli,
 report e foto progressi, agenda, libreria, registro fatture locale, stampa e
-PDF, tema chiaro/scuro, export/import JSON.
+PDF, tema chiaro/scuro, interfaccia in italiano o inglese (selettore IT/EN in alto, nella barra laterale e in Impostazioni; la scelta viene salvata e non modifica i dati), export/import JSON.
 
-## 5. Privacy
+## 5. Lingua interfaccia (italiano / inglese)
+NutriPath parte in italiano. Con il selettore **Lingua / Language** (schermata di accesso, barra laterale/topbar e Impostazioni) puoi passare all'inglese in qualsiasi momento: navigazione, viste, form, messaggi e stampe cambiano lingua, la scelta resta salvata su quel dispositivo/browser e i tuoi dati non vengono modificati.
+
+## 6. Privacy
 NutriPath è locale: account (solo hash, solo versione installabile), clienti
 e dati restano sul tuo dispositivo. L'unica connessione in uscita della
 versione installabile è il controllo aggiornamenti su GitHub, che scarica
