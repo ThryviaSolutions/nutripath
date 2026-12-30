@@ -41,7 +41,7 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 - **Dashboard** con agenda del giorno, follow-up e scadenze
 - **Clienti**: anagrafica con autocompilazione da codice fiscale (data e luogo di nascita, sesso, età, validazione e generazione del codice), obiettivo, allergie, esclusioni, file, appuntamenti e fatture collegate
 - **Misurazioni corporee** per cliente: peso, altezza, BMI automatico, massa grassa/magra, acqua, circonferenze complete, pliche, pressione e frequenza facoltative; storico per data, grafici peso/BF/vita, confronto prima/ultima rilevazione e variazioni
-- **Piani alimentari**: giornate multiple (allenamento, riposo, turni), alternative a ogni livello, gruppi e pasti ricorrenti, modelli, suggeritore e Bilancia Smart verso obiettivo kcal/macro
+- **Piani alimentari**: giornate multiple indipendenti (allenamento, riposo, turni; una nuova giornata nasce vuota), copia alimenti tra pasti e giornate, alternative nominate per ogni pasto a schede (quella attiva conta nei totali), gruppi e pasti ricorrenti, modelli, suggeritore e Bilancia Smart verso obiettivo kcal/macro
 - **Alimenti**: database locale con ricerca, alimenti personalizzati e segnalazione automatica delle esclusioni del cliente
 - **Calcoli**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, composizione corporea, attività e disponibilità energetica
 - **Fasi e percorso**, **moduli** compilati in studio, **report** con grafici e foto progressi, **agenda** locale, **libreria**, **fatture** locali con stampa, **stampa/PDF** dei piani, tema chiaro/scuro, interfaccia **italiano/inglese**
@@ -84,7 +84,7 @@ Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md
 - **Dashboard** with today's schedule, follow-ups and deadlines
 - **Clients**: records with Italian tax-code (codice fiscale) auto-fill (date and place of birth, sex, age, validation and code generation), goals, allergies, exclusions, files, linked appointments and invoices
 - **Body measurements** per client: weight, height, automatic BMI, fat/lean mass, body water, full circumferences, skinfolds, optional blood pressure and heart rate; dated history, weight/body-fat/waist charts, first-vs-last comparison and changes
-- **Meal plans**: multiple day types (training, rest, shifts), alternatives at every level, recurring groups and meals, templates, a suggester and Smart Scale towards kcal/macro targets
+- **Meal plans**: independent day types (training, rest, shifts; a new day starts empty), copy foods between meals and days, named alternatives for every meal as tabs (the active one counts in the totals), recurring groups and meals, templates, a suggester and Smart Scale towards kcal/macro targets
 - **Foods**: local database with search, custom foods and automatic flagging of each client's exclusions
 - **Calculations**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, body composition, activity and energy availability
 - **Phases and pathway**, in-practice **forms**, **reports** with charts and progress photos, local **schedule**, **library**, local **invoices** with printing, plan **print/PDF**, light/dark theme, **Italian/English** interface

@@ -158,7 +158,7 @@ web DEMO per mostrare NutriPath o fare prove senza toccare i dati veri.
 Dashboard, cartelle cliente con autocompilazione da codice fiscale,
 **misurazioni corporee** complete (peso, BMI, massa grassa/magra,
 circonferenze, storico, grafici, confronto prima/ultima), editor piani con
-giornate multiple, alternative, gruppi, modelli, suggeritore e Bilancia
+giornate multiple indipendenti (nuova giornata vuota), copia alimenti tra pasti/giornate, alternative nominate per ogni pasto, gruppi, modelli, suggeritore e Bilancia
 Smart, database alimenti, calcoli e formule, fasi del percorso, moduli,
 report e foto progressi, agenda, libreria, registro fatture locale, stampa e
 PDF, tema chiaro/scuro, interfaccia in italiano o inglese (selettore IT/EN in alto, nella barra laterale e in Impostazioni; la scelta viene salvata e non modifica i dati), export/import JSON.
