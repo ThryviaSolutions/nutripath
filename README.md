@@ -28,11 +28,11 @@ La versione web è una **DEMO**: si apre subito, **senza login e senza registraz
 
 ### 💻 NutriPath installabile (Windows) — la versione vera
 
-Scarica **[NutriPath-Setup.exe](NutriPath-Setup.exe)** e fai doppio clic: l'installer chiede i permessi di amministratore (UAC) e installa NutriPath in `C:\Programmi\NutriPath` con collegamenti su Desktop e menu Start e disinstallazione da *Impostazioni Windows*.
+Scarica **[NutriPath-installazione.zip](NutriPath-installazione.zip)**, estrai la cartella `NutriPath` in una posizione scrivibile e fai doppio clic su `NutriPath.exe`. Programma, interfaccia, dati, backup e log restano nella stessa cartella.
 
-Al primo avvio **crei tu il tuo account** (nome utente e password scelti da te); a ogni avvio ti verranno chiesti. Lo studio parte vuoto, senza dati di esempio. I dati stanno in file (`dati\nutripath-dati.json`) con backup automatici datati in `backup\`, e l'app si aggiorna da sola da questa repository a ogni avvio. Reinstallando o aggiornando, dati e backup esistenti vengono conservati.
+Al primo avvio **crei tu il tuo account** (nome utente e password scelti da te); a ogni avvio ti verranno chiesti. Lo studio parte vuoto, senza dati di esempio. I dati stanno in `dati\nutripath-dati.json`, con backup automatici datati in `backup\`. Questa versione non scarica aggiornamenti automatici da GitHub.
 
-In alternativa resta disponibile lo zip **[NutriPath-installazione.zip](NutriPath-installazione.zip)** (cartella portable con `Installa-in-Programmi.bat`).
+`NutriPath-Setup.exe` resta nella repository come installer della versione precedente; lo script del nuovo installer per utente è in `installer/NutriPath.iss`.
 
 Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](ISTRUZIONI-INSTALLAZIONE.md)**
 
@@ -41,7 +41,7 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 - **Dashboard** con agenda del giorno, follow-up e scadenze
 - **Clienti**: anagrafica con autocompilazione da codice fiscale (data e luogo di nascita, sesso, età, validazione e generazione del codice), obiettivo, allergie, esclusioni, file, appuntamenti e fatture collegate; il nuovo cliente viene creato solo premendo **Salva cliente** (con messaggio «Cliente salvato con successo»), le modifiche con **Salva modifiche**
 - **Misurazioni corporee** per cliente: peso, altezza, BMI automatico, massa grassa/magra, acqua, circonferenze complete, pliche, pressione e frequenza facoltative; storico per data, grafici peso/BF/vita, confronto prima/ultima rilevazione e variazioni
-- **Piani alimentari**: giornate multiple indipendenti (allenamento, riposo, turni; una nuova giornata nasce vuota), copia alimenti tra pasti e giornate, alternative nominate per ogni pasto a schede (quella attiva conta nei totali), gruppi e pasti ricorrenti, modelli, suggeritore e Bilancia Smart verso obiettivo kcal/macro
+- **Piani alimentari**: giornate multiple indipendenti (allenamento, riposo, turni; una nuova giornata nasce vuota), copia alimenti tra pasti e giornate, ogni pasto come unico gruppo con combinazioni “può sostituire con” complete e tutte leggibili, alimenti a blocchi trascinabili e selezionabili, copia/incolla con Ctrl+C/Ctrl+V, eliminazione con Canc, gruppi e pasti ricorrenti, modelli, suggeritore e Bilancia Smart verso obiettivo kcal/macro
 - **Alimenti**: database locale con ricerca, alimenti personalizzati e segnalazione automatica delle esclusioni del cliente
 - **Calcoli**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, composizione corporea, attività e disponibilità energetica
 - **Fasi e percorso**, **moduli** compilati in studio, **report** con grafici e foto progressi, **agenda** locale, **libreria**, **fatture** locali con stampa, **stampa/PDF** dei piani, tema chiaro/scuro, interfaccia **italiano/inglese**
@@ -50,9 +50,12 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 
 ### Contenuto della repository
 
-- `index.html` — l'applicazione completa in un unico file (versione web DEMO e sorgente degli aggiornamenti automatici della versione installabile), con anteprima social Open Graph/Twitter
-- `NutriPath-Setup.exe` — installer Windows (modo principale di installazione)
-- `NutriPath-installazione.zip` — pacchetto alternativo portable/installabile
+- `index.html` — interfaccia assemblata dai sorgenti, usata dalla DEMO web e dal pacchetto Windows
+- `src/` — sorgenti dell'interfaccia divisi in moduli
+- `desktop/` — launcher locale Go compilato in `NutriPath.exe`
+- `installer/` — script Inno Setup del nuovo installer per utente
+- `NutriPath-installazione.zip` — pacchetto Windows portable aggiornato
+- `NutriPath-Setup.exe` — installer della versione precedente
 - `logo.png` — logo NutriPath
 - `social-preview.png` — immagine di anteprima 1280×640 per link e GitHub
 - `ISTRUZIONI-INSTALLAZIONE.md` — istruzioni versione installabile e web DEMO
@@ -71,11 +74,11 @@ The web version is a **DEMO**: it opens immediately, **with no login and no regi
 
 ### 💻 NutriPath installable (Windows) — the real version
 
-Download **[NutriPath-Setup.exe](NutriPath-Setup.exe)** and double-click it: the installer asks for administrator permission (UAC) and installs NutriPath in `C:\Programmi\NutriPath` with Desktop and Start menu shortcuts and uninstallation from *Windows Settings*.
+Download **[NutriPath-installazione.zip](NutriPath-installazione.zip)**, extract the `NutriPath` folder to a writable location and double-click `NutriPath.exe`. The program, interface, data, backups and logs stay in the same folder.
 
-On first launch **you create your own account** (username and password of your choice); you will be asked for them at every launch. The practice starts empty, with no sample data. Data is stored in files (`dati\nutripath-dati.json`) with dated automatic backups in `backup\`, and the app updates itself from this repository at every launch. Reinstalling or updating preserves existing data and backups.
+On first launch **you create your own account** (username and password of your choice); you will be asked for them at every launch. The practice starts empty, with no sample data. Data is stored in `dati\nutripath-dati.json`, with dated automatic backups in `backup\`. This version does not download automatic updates from GitHub.
 
-A zip alternative is also available: **[NutriPath-installazione.zip](NutriPath-installazione.zip)** (portable folder with `Installa-in-Programmi.bat`).
+`NutriPath-Setup.exe` remains in the repository as the previous version installer; the new per-user installer script is in `installer/NutriPath.iss`.
 
 Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md](ISTRUZIONI-INSTALLAZIONE.md)**
 
@@ -84,7 +87,7 @@ Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md
 - **Dashboard** with today's schedule, follow-ups and deadlines
 - **Clients**: records with Italian tax-code (codice fiscale) auto-fill (date and place of birth, sex, age, validation and code generation), goals, allergies, exclusions, files, linked appointments and invoices; a new client is created only when you press **Save client** (with a “Client saved successfully” message), edits with **Save changes**
 - **Body measurements** per client: weight, height, automatic BMI, fat/lean mass, body water, full circumferences, skinfolds, optional blood pressure and heart rate; dated history, weight/body-fat/waist charts, first-vs-last comparison and changes
-- **Meal plans**: independent day types (training, rest, shifts; a new day starts empty), copy foods between meals and days, named alternatives for every meal as tabs (the active one counts in the totals), recurring groups and meals, templates, a suggester and Smart Scale towards kcal/macro targets
+- **Meal plans**: independent day types (training, rest, shifts; a new day starts empty), copy foods between meals and days, each meal as a single group with complete, fully readable “can replace with” combinations, draggable and selectable food blocks, Ctrl+C/Ctrl+V copy/paste, Delete-key removal, recurring groups and meals, templates, a suggester and Smart Scale towards kcal/macro targets
 - **Foods**: local database with search, custom foods and automatic flagging of each client's exclusions
 - **Calculations**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, body composition, activity and energy availability
 - **Phases and pathway**, in-practice **forms**, **reports** with charts and progress photos, local **schedule**, **library**, local **invoices** with printing, plan **print/PDF**, light/dark theme, **Italian/English** interface
@@ -93,9 +96,12 @@ Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md
 
 ### Repository contents
 
-- `index.html` — the complete application in a single file (web DEMO and source of the installable version's automatic updates), with Open Graph/Twitter social preview metadata
-- `NutriPath-Setup.exe` — Windows installer (main installation method)
-- `NutriPath-installazione.zip` — alternative portable/installable package
+- `index.html` — interface assembled from sources, used by the web DEMO and Windows package
+- `src/` — interface sources split into modules
+- `desktop/` — local Go launcher compiled as `NutriPath.exe`
+- `installer/` — Inno Setup script for the new per-user installer
+- `NutriPath-installazione.zip` — updated portable Windows package
+- `NutriPath-Setup.exe` — previous version installer
 - `logo.png` — NutriPath logo
 - `social-preview.png` — 1280×640 preview image for links and GitHub
 - `ISTRUZIONI-INSTALLAZIONE.md` — installable and web DEMO instructions

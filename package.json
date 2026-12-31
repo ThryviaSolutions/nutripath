@@ -1,0 +1,16 @@
+{
+  "description": "NutriPath — programma locale per biologo nutrizionista",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "nutripath",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "package:windows": "node tools/package-windows.mjs",
+    "start": "go run ./desktop --home=.",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "type": "module",
+  "version": "0.2.16-prova"
+}

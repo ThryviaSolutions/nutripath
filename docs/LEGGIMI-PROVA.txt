@@ -1,0 +1,36 @@
+NutriPath — versione locale 0.2.16
+================================
+
+AVVIO
+1. Estrai tutta la cartella NutriPath in una posizione scrivibile,
+   ad esempio Documenti\NutriPath.
+2. Fai doppio clic su NutriPath.exe.
+3. Il programma si apre nel browser all'indirizzo locale 127.0.0.1.
+4. Lascia aperta la finestra nera di NutriPath mentre lavori.
+   Per chiudere il programma, chiudi quella finestra o premi Ctrl+C.
+
+Windows potrebbe mostrare un avviso perché questa versione non è firmata
+digitalmente.
+
+DOVE STANNO I DATI
+Tutto resta dentro questa stessa cartella:
+
+  NutriPath.exe                 programma avviabile
+  app\index.html                interfaccia
+  app\logo.png                  logo
+  dati\nutripath-dati.json      clienti, piani, misure e account (hash)
+  backup\                       copie automatiche datate
+  log\nutripath.log             registro tecnico, senza dati dei clienti
+
+Il programma ascolta solo su 127.0.0.1: non è raggiungibile dalla rete
+locale né da Internet e non invia i dati dei clienti online.
+
+BACKUP
+Per copiare o spostare NutriPath, chiudi il programma e copia l'intera
+cartella. Per proteggerti da guasto o furto del PC, conserva periodicamente
+una copia anche su un supporto esterno.
+
+INSTALLAZIONE DEFINITIVA
+Questa è la versione portable. Lo script installer\NutriPath.iss nel pacchetto
+sorgente prepara l'installer Windows per utente, senza permessi di
+amministratore e con dati, backup e log nella directory di installazione.
