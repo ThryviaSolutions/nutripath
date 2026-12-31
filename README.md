@@ -20,17 +20,17 @@
 
 **NutriPath** è una piattaforma per nutrizionisti sportivi e professionisti della nutrizione: raccoglie in un unico posto cartelle cliente, misurazioni corporee, piani alimentari, calcoli energetici, percorso e fasi, moduli, report, agenda, libreria e fatturazione locale. L'interfaccia è disponibile in **italiano e inglese** (selettore IT/EN dentro l'app, scelta salvata).
 
-### ▶ NutriPath DEMO (versione web, senza login)
+### ▶ NutriPath DEMO (versione web)
 
 **[https://sciascillo.github.io/nutripath/](https://sciascillo.github.io/nutripath/)**
 
-La versione web è una **DEMO**: si apre subito, **senza login e senza registrazione**, con clienti e dati di esempio completamente fittizi per esplorare tutte le funzioni. I dati della DEMO restano solo nella memoria locale di quel browser e **non va usata per clienti reali**. Da *Impostazioni DEMO* puoi ripristinare i dati di esempio in qualsiasi momento.
+La versione web è una **DEMO**: si apre subito con clienti e dati di esempio completamente fittizi per esplorare tutte le funzioni. I dati della DEMO restano solo nella memoria locale di quel browser e **non va usata per clienti reali**. Da *Impostazioni DEMO* puoi ripristinare i dati di esempio in qualsiasi momento.
 
 ### 💻 NutriPath installabile (Windows) — la versione vera
 
 Scarica **[NutriPath-installazione.zip](NutriPath-installazione.zip)**, estrai la cartella `NutriPath` in una posizione scrivibile e fai doppio clic su `NutriPath.exe`. Programma, interfaccia, dati, backup e log restano nella stessa cartella.
 
-Al primo avvio **crei tu il tuo account** (nome utente e password scelti da te); a ogni avvio ti verranno chiesti. Lo studio parte vuoto, senza dati di esempio. I dati stanno in `dati\nutripath-dati.json`, con backup automatici datati in `backup\`. Questa versione non scarica aggiornamenti automatici da GitHub.
+All'avvio si apre direttamente la Dashboard. Lo studio parte vuoto, senza dati di esempio. I dati stanno in `dati\nutripath-dati.json`, con backup automatici datati in `backup\`. Questa versione non scarica aggiornamenti automatici da GitHub.
 
 `NutriPath-Setup.exe` resta nella repository come installer della versione precedente; lo script del nuovo installer per utente è in `installer/NutriPath.iss`.
 
@@ -45,8 +45,8 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 - **Alimenti**: database locale con ricerca, alimenti personalizzati e segnalazione automatica delle esclusioni del cliente
 - **Calcoli**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, composizione corporea, attività e disponibilità energetica
 - **Fasi e percorso**, **moduli** compilati in studio, **report** con grafici e foto progressi, **agenda** locale, **libreria**, **fatture** locali con stampa, **stampa/PDF** dei piani, tema chiaro/scuro, interfaccia **italiano/inglese**
-- **Installabile**: registrazione al primo avvio, login a ogni avvio, dati in file con backup automatici, export/import JSON, reset di fabbrica
-- **Web DEMO**: nessun login, dati di esempio fittizi solo nel browser, ripristino dati demo da Impostazioni
+- **Installabile**: apertura diretta senza accesso, dati in file con backup automatici, export/import JSON, reset di fabbrica
+- **Web DEMO**: dati di esempio fittizi solo nel browser, ripristino dati demo da Impostazioni
 
 ### Contenuto della repository
 
@@ -66,17 +66,17 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 
 **NutriPath** is a platform for sports nutritionists and nutrition professionals: it brings client records, body measurements, meal plans, energy calculations, phases and pathways, forms, reports, scheduling, a document library and local invoicing together in one place. The interface is available in **Italian and English** (IT/EN selector inside the app, your choice is saved).
 
-### ▶ NutriPath DEMO (web version, no login)
+### ▶ NutriPath DEMO (web version)
 
 **[https://sciascillo.github.io/nutripath/](https://sciascillo.github.io/nutripath/)**
 
-The web version is a **DEMO**: it opens immediately, **with no login and no registration**, with completely fictional sample clients and data so you can explore every feature. DEMO data stays only in that browser's local storage and **must not be used for real clients**. You can restore the sample data at any time from *DEMO Settings*.
+The web version is a **DEMO**: it opens immediately with completely fictional sample clients and data so you can explore every feature. DEMO data stays only in that browser's local storage and **must not be used for real clients**. You can restore the sample data at any time from *DEMO Settings*.
 
 ### 💻 NutriPath installable (Windows) — the real version
 
 Download **[NutriPath-installazione.zip](NutriPath-installazione.zip)**, extract the `NutriPath` folder to a writable location and double-click `NutriPath.exe`. The program, interface, data, backups and logs stay in the same folder.
 
-On first launch **you create your own account** (username and password of your choice); you will be asked for them at every launch. The practice starts empty, with no sample data. Data is stored in `dati\nutripath-dati.json`, with dated automatic backups in `backup\`. This version does not download automatic updates from GitHub.
+It opens directly on the Dashboard. The practice starts empty, with no sample data. Data is stored in `dati\nutripath-dati.json`, with dated automatic backups in `backup\`. This version does not download automatic updates from GitHub.
 
 `NutriPath-Setup.exe` remains in the repository as the previous version installer; the new per-user installer script is in `installer/NutriPath.iss`.
 
@@ -91,8 +91,8 @@ Full instructions for both versions (in Italian): **[ISTRUZIONI-INSTALLAZIONE.md
 - **Foods**: local database with search, custom foods and automatic flagging of each client's exclusions
 - **Calculations**: BMR (Mifflin-St Jeor, Harris-Benedict, Katch-McArdle, Cunningham), TDEE, body composition, activity and energy availability
 - **Phases and pathway**, in-practice **forms**, **reports** with charts and progress photos, local **schedule**, **library**, local **invoices** with printing, plan **print/PDF**, light/dark theme, **Italian/English** interface
-- **Installable**: first-launch registration, login at every launch, file data with automatic backups, JSON export/import, factory reset
-- **Web DEMO**: no login, fictional sample data in the browser only, demo data reset from Settings
+- **Installable**: opens directly with no sign-in, file data with automatic backups, JSON export/import, factory reset
+- **Web DEMO**: fictional sample data in the browser only, demo data reset from Settings
 
 ### Repository contents
 

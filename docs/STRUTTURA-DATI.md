@@ -53,12 +53,7 @@ il file JSON in `dati/`.
     "invoices": [],
     "printSettings": {}
   },
-  "auth": {
-    "u": "hash-del-nome-utente",
-    "p": "hash-della-password",
-    "name": "Nome professionista",
-    "createdAt": "..."
-  }
+  "auth": null
 }
 ```
 
@@ -107,8 +102,8 @@ Se il file principale è illeggibile, l'eseguibile lo mette in quarantena in
 - Il JSON locale non è cifrato: la protezione dipende dall'account Windows e
   dai permessi della cartella. L'installazione consigliata è per utente, non
   in `C:\Programmi` con permessi di scrittura per tutti.
-- L'hash password attuale è ereditato dalla versione precedente e va
-  sostituito con un algoritmo lento con salt casuale per utente.
+- Non c'è una fase di accesso: chi può aprire la cartella o usare il PC
+  può aprire NutriPath e i suoi dati.
 - Foto e allegati incorporati in base64 fanno crescere il JSON. In una fase
   successiva conviene spostarli in `dati/allegati/` e conservare nel JSON solo
   riferimenti e metadati.

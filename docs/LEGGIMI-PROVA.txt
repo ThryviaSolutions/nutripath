@@ -1,4 +1,4 @@
-NutriPath — versione locale 0.2.17
+NutriPath — versione locale 0.2.18
 ================================
 
 AVVIO
@@ -9,8 +9,9 @@ AVVIO
 4. Lascia aperta la finestra nera di NutriPath mentre lavori.
    Per chiudere il programma, chiudi quella finestra o premi Ctrl+C.
 
-Windows potrebbe mostrare un avviso perché questa versione non è firmata
-digitalmente.
+Windows potrebbe mostrare un avviso perché questa prova non è firmata
+digitalmente. Non inserire dati reali finché non abbiamo completato le
+verifiche e deciso la versione definitiva.
 
 DOVE STANNO I DATI
 Tutto resta dentro questa stessa cartella:
@@ -18,7 +19,7 @@ Tutto resta dentro questa stessa cartella:
   NutriPath.exe                 programma avviabile
   app\index.html                interfaccia
   app\logo.png                  logo
-  dati\nutripath-dati.json      clienti, piani, misure e account (hash)
+  dati\nutripath-dati.json      clienti, piani e misure
   backup\                       copie automatiche datate
   log\nutripath.log             registro tecnico, senza dati dei clienti
 

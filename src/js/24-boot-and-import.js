@@ -1,6 +1,5 @@
 /* ============ avvio e importazione ============ */
 $("importfile").addEventListener("change",function(){
-  if(!isAuthed())return;
   var file=this.files[0];this.value="";
   if(!file)return;
   var reader=new FileReader();
@@ -26,19 +25,15 @@ function startApp(){
     if(fp){UI.openPlans=[fp.id];UI.activePlan=fp.id}
   }
   applyTheme();
-  document.body.classList.add("authed");
   render();
 }
-applyLogos();document.documentElement.lang=NP_LANG;npRefreshLangSlots();npTranslateDOM(document.getElementById("login"));npTranslateDOM(document.getElementById("modal"));npTranslateDOM(document.getElementById("topbar"));
+applyLogos();document.documentElement.lang=NP_LANG;npRefreshLangSlots();npTranslateDOM(document.getElementById("modal"));npTranslateDOM(document.getElementById("topbar"));
 if(NP_DEMO){
   document.title="NutriPath DEMO — Coaching & Clinical Platform";
   var badges=document.querySelectorAll("[data-demo-badge]");
   for(var bi=0;bi<badges.length;bi++)badges[bi].style.display="";
-  var lb=$("logoutbtn-m");if(lb)lb.style.display="none";
   startApp();
-  toast("VERSIONE DEMO senza login: dati di esempio, non usare per clienti reali");
+  toast("VERSIONE DEMO: dati di esempio, non usare per clienti reali");
 }else{
-  bridgeInit().then(function(){
-    showAuthForms();npTranslateDOM(document.getElementById("login"));
-  });
+  bridgeInit().then(function(){startApp()});
 }

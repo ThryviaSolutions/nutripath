@@ -17,7 +17,7 @@ const src = path.join(root, "src");
 export const JS_MODULES = [
   "00-language.js",
   "01-utils.js",
-  "02-auth-and-local-bridge.js",
+  "02-local-bridge.js",
   "03-food-seed.js",
   "04-state-schema.js",
   "05-demo-data.js",

@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	appVersion             = "0.2.17-prova"
+	appVersion             = "0.2.18-prova"
 	dataFormat             = "nutripath-data"
 	supportedSchemaVersion = 2
 )
@@ -311,15 +311,6 @@ func validateEnvelope(payload envelope) error {
 			if err := json.Unmarshal(raw, &values); err != nil {
 				return fmt.Errorf("la raccolta %s deve essere un array", collection)
 			}
-		}
-	}
-	if len(payload.Auth) > 0 && string(payload.Auth) != "null" {
-		var auth struct {
-			U *string `json:"u"`
-			P *string `json:"p"`
-		}
-		if err := json.Unmarshal(payload.Auth, &auth); err != nil || auth.U == nil || auth.P == nil {
-			return errors.New("record account non valido")
 		}
 	}
 	return nil

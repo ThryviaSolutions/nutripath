@@ -62,22 +62,22 @@ function resetDemoData(){
 }
 function viewAccountDemo(){
   return '<div class="pagehead"><div><h1>Impostazioni DEMO'+demoBadge()+'</h1>'
-    +'<p class="muted">Versione web di prova, senza login.</p></div></div>'
+    +'<p class="muted">Versione web di prova.</p></div></div>'
     +'<div class="grid g2">'
     +'<section class="card"><h2>Versione DEMO</h2>'
-    +'<p class="small">Questa è la <strong>versione DEMO</strong> di NutriPath: entra senza account, con clienti e dati '
+    +'<p class="small">Questa è la <strong>versione DEMO</strong> di NutriPath: entra con clienti e dati '
     +'di esempio completamente fittizi. Serve a esplorare l\'interfaccia e le funzioni.</p>'
     +'<p class="small"><strong>Non usarla per clienti reali</strong>: i dati restano solo in questo browser, '
-    +'senza login e senza backup automatici, e possono sparire cancellando i dati di navigazione.</p>'
-    +'<p class="small muted">La versione vera è quella <strong>installabile per Windows</strong>: registrazione al primo avvio, '
-    +'login a ogni avvio e dati in file nella cartella di installazione, con backup automatici.</p>'
+    +'senza backup automatici, e possono sparire cancellando i dati di navigazione.</p>'
+    +'<p class="small muted">La versione vera è quella <strong>installabile per Windows</strong>: '
+    +'dati in file nella cartella di installazione, con backup automatici.</p>'
     +'<div class="row"><button class="btn" onclick="resetDemoData()">Ripristina dati demo</button>'
     +'<button class="btn soft" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+'</button></div></section>'
     +'<section class="card"><h2>Dati e backup DEMO</h2>'
     +'<p class="small"><strong>'+esc(npStorageLabel())+'</strong></p>'
     +'<div class="row"><button class="btn soft" onclick="exportJSON()">Esporta backup JSON DEMO</button>'
     +'<button class="btn soft" onclick="document.getElementById(\'importfile\').click()">Importa backup JSON</button></div>'
-    +'<p class="small muted" style="margin-top:12px">Nessun account, nessuna password: in DEMO non c\'è nulla da proteggere. '
+    +'<p class="small muted" style="margin-top:12px">'
     +'Per azzerare le prove usa “Ripristina dati demo”.</p>'
     +'</section>'+langCardHtml()+'</div>';
 }

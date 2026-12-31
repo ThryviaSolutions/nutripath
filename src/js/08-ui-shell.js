@@ -3,7 +3,7 @@ var UI={view:"dashboard",measEditId:null,clientId:null,openPlans:[],activePlan:n
   timelineClient:"",timelineMode:"elenco",timelineMonth:todayISO().slice(0,7),
   moduleFill:null,reportClient:"",reportField:"",agendaFilter:"",libraryFilter:"",invoiceId:null,
   suggester:null,editingFoodItem:null,mealVariantView:{},smart:{kcal:"",p:"",c:"",g:""},calc:{}};
-function go(view){if(!isAuthed())return;UI.view=view;$("side").classList.remove("open");render();window.scrollTo(0,0)}
+function go(view){UI.view=view;$("side").classList.remove("open");render();window.scrollTo(0,0)}
 /* Pulsanti della barra laterale: tornano sempre alla scheda principale
    della sezione, chiudendo dettaglio cliente, editor piano, fattura,
    modulo in compilazione e modifiche in corso. */
@@ -26,12 +26,12 @@ var NAV=[
       ["report","Report e progressi",'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>']]],
  ["Gestione",[["fatture","Fatture",'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>'],
       ["libreria","Libreria e modelli",'<path d="M4 4a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h13"/>']]],
- ["Sistema",[["account","Impostazioni e account",'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'],
+ ["Sistema",[["account","Impostazioni",'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>'],
       ["funzioni","Guida e FAQ",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v1M12 17h.01"/>']]]
 ];
 function renderNav(){
   var h='<div class="logocard"><img data-logo alt="NutriPath — Coaching &amp; Clinical Platform"></div>'
-    +(NP_DEMO?'<span class="demobadge">DEMO</span><div class="tag">VERSIONE DEMO senza login · dati di esempio, solo in questo browser</div>'
+    +(NP_DEMO?'<span class="demobadge">DEMO</span><div class="tag">VERSIONE DEMO · dati di esempio, solo in questo browser</div>'
              :'<div class="tag">Coaching &amp; Clinical Platform · sul tuo dispositivo</div>');
   NAV.forEach(function(sec){
     if(sec[0])h+='<div class="navsec">'+sec[0]+"</div>";
@@ -41,13 +41,11 @@ function renderNav(){
   });
   h+='<div class="foot">'+langSelectorHtml()
     +(NP_DEMO
-      ?'<div class="acct-user"><span class="dot"></span><span><strong>DEMO</strong> senza login · dati di esempio</span></div>'
-      :'<div class="acct-user"><span class="dot"></span><span>'+esc((authRecord()&&authRecord().name)||"Professionista")+' collegato</span></div>')
+      ?'<div class="acct-user"><span class="dot"></span><span><strong>DEMO</strong> · dati di esempio</span></div>':'')
     +'<button class="btn soft sm" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+"</button>"
     +'<button class="btn soft sm" onclick="exportJSON()">Esporta dati (JSON)</button>'
     +'<button class="btn soft sm" onclick="document.getElementById(\'importfile\').click()">Importa dati (JSON)</button>'
-    +(NP_DEMO?'<button class="btn sm" onclick="resetDemoData()">Ripristina dati demo</button>'
-             :'<button class="btn sm" onclick="doLogout()">Esci</button>')
+    +(NP_DEMO?'<button class="btn sm" onclick="resetDemoData()">Ripristina dati demo</button>':'')
     +'<div class="small muted" style="padding:2px 4px">'+esc(npStorageLabel())+'</div>'
     +"</div>";
   $("side").innerHTML=h;applyLogos();
@@ -65,7 +63,6 @@ function exportJSON(){
   toast("Backup JSON scaricato");
 }
 function render(){
-  if(!isAuthed())return;
   renderNav();
   var v=UI.view,m=$("main");
   if(v==="home")m.innerHTML=viewDashboard();

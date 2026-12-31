@@ -20,7 +20,7 @@ JS = SRC / "js"
 SECTIONS = [
     (302, "00-language.js"),
     (310, "01-utils.js"),
-    (333, "02-auth-and-local-bridge.js"),
+    (333, "02-local-bridge.js"),
     (622, "03-food-seed.js"),
     (673, "04-state-schema.js"),
     (697, "05-demo-data.js"),

@@ -1,40 +1,3 @@
-<div id="login">
-  <div class="login-card"><div class="login-lang" data-lang-slot></div>
-    <div class="logocard"><img data-logo alt="NutriPath — Coaching &amp; Clinical Platform"></div>
-    <form id="register-form" onsubmit="return doRegister(event)" autocomplete="on" style="display:none">
-      <h1>Crea il tuo account</h1>
-      <p class="sub">Primo avvio di NutriPath: scegli tu nome utente e password.<br>Da ora in poi ti verranno chiesti a ogni accesso.</p>
-      <div id="reg-error" class="auth-error" role="alert" aria-live="polite"></div>
-      <div class="field"><label for="reg-name">Nome professionista (facoltativo)</label>
-        <input id="reg-name" name="name" autocomplete="name" placeholder="Es. Dott. Mario Rossi"></div>
-      <div class="field"><label for="reg-user">Nome utente</label>
-        <input id="reg-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Es. mario.rossi"></div>
-      <div class="field"><label for="reg-pass">Password (minimo 8 caratteri)</label>
-        <div class="pwwrap"><input id="reg-pass" name="new-password" type="password" autocomplete="new-password" required>
-        <button type="button" onclick="togglePw('reg-pass',this)">Mostra</button></div></div>
-      <div class="field"><label for="reg-conf">Conferma password</label>
-        <div class="pwwrap"><input id="reg-conf" type="password" autocomplete="new-password" required>
-        <button type="button" onclick="togglePw('reg-conf',this)">Mostra</button></div></div>
-      <button class="btn" type="submit" id="reg-btn">Crea account e inizia</button>
-      <p class="login-note">Non esistono credenziali predefinite e la password non è recuperabile:
-      se la dimentichi potrai solo azzerare NutriPath perdendo i dati, oppure ripristinare un backup JSON.
-      Conserva la password in un posto sicuro.</p>
-    </form>
-    <form id="login-form" onsubmit="return doLogin(event)" autocomplete="on">
-      <h1>Bentornato in NutriPath</h1>
-      <p class="sub">Coaching &amp; Clinical Platform · area riservata dello studio</p>
-      <div id="login-error" class="auth-error" role="alert" aria-live="polite"></div>
-      <div class="field"><label for="login-user">Nome utente</label>
-        <input id="login-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-      <div class="field"><label for="login-pass">Password</label>
-        <div class="pwwrap"><input id="login-pass" name="password" type="password" autocomplete="current-password" required>
-        <button type="button" onclick="togglePw('login-pass',this)" aria-label="Mostra o nascondi la password">Mostra</button></div></div>
-      <button class="btn" type="submit" id="login-btn">Accedi</button>
-      <p class="login-note">Accesso locale: l'interfaccia resta bloccata finché non accedi.
-      I dati restano su questo dispositivo (cartella dati dell'installazione se usi l'exe, browser se usi la versione web).</p>
-    </form>
-  </div>
-</div>
 <div id="shell">
 <div id="topbar">
   <button class="iconbtn" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu">
@@ -44,7 +7,6 @@
   <span class="demobadge" data-demo-badge style="display:none">DEMO</span>
   <div class="grow"></div>
   <span data-lang-slot></span><button class="iconbtn" onclick="toggleTheme()" id="themebtn-m" aria-label="Tema chiaro/scuro"></button>
-  <button class="iconbtn" id="logoutbtn-m" onclick="doLogout()">Esci</button>
 </div>
 <div id="app">
   <nav id="side" aria-label="Navigazione principale"></nav>

@@ -58,10 +58,9 @@ function setLanguage(lang){
   DOW=NP_LANG==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
   document.title=NP_DEMO?"NutriPath DEMO — Coaching & Clinical Platform":"NutriPath — Coaching & Clinical Platform";
   npRefreshLangSlots();
-  npTranslateDOM(document.getElementById("login"));
   npTranslateDOM(document.getElementById("modal"));
   npTranslateDOM(document.getElementById("topbar"));
-  if(typeof S!=="undefined"&&S&&isAuthed())render();
+  if(typeof S!=="undefined"&&S)render();
   toast(NP_LANG==="en"?"Language set to English":"Lingua impostata: italiano");
 }
 /* toast e conferme tradotti */

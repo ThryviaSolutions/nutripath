@@ -3,10 +3,10 @@
 NutriPath — Coaching & Clinical Platform è disponibile in due versioni:
 
 - **Versione installabile per Windows**: la versione vera, per lavorare con
-  i clienti. Registrazione al primo avvio, login a ogni avvio, dati in file
+  i clienti. Apertura diretta senza accesso, dati in file
   in `C:\Programmi\NutriPath\dati` con backup automatici.
 - **Versione web DEMO**: https://sciascillo.github.io/nutripath/ — si apre
-  subito **senza login**, con dati di esempio fittizi salvati solo in quel
+  subito con dati di esempio fittizi salvati solo in quel
   browser. Serve a provare l'app: **non usarla per clienti reali**.
 
 ---
@@ -38,25 +38,16 @@ NutriPath — Coaching & Clinical Platform è disponibile in due versioni:
 
 Se reinstalli o aggiorni con un nuovo `NutriPath-Setup.exe`, le cartelle
 `dati` e `backup` già presenti **non vengono cancellate né sovrascritte**:
-account, clienti e backup restano quelli di prima.
+clienti e backup restano quelli di prima.
 
 > Alternativa zip: scarica `NutriPath-installazione.zip`, estrailo e lancia
 > `Installa-in-Programmi.bat` dalla cartella `NutriPath`, oppure tieni la
 > cartella dove vuoi (portable) e avvia `NutriPath.exe` da lì: dati, backup,
 > app e log restano nelle sottocartelle accanto all'exe.
 
-### Primo avvio: registrazione e login
-- Si apre il browser all'indirizzo locale `http://127.0.0.1:8765` con la
-  schermata **Crea il tuo account**: nome professionista (facoltativo), nome
-  utente scelto da te, password (minimo 8 caratteri) e conferma. Non
-  esistono credenziali predefinite e lo studio parte vuoto, senza dati di
-  esempio.
-- Da quel momento, a ogni avvio NutriPath chiede **nome utente e password**.
-  Non esiste recupero password: se la dimentichi potrai solo azzerare
-  NutriPath perdendo i dati, oppure ripristinare un backup JSON esportato in
-  precedenza. Conserva la password in un posto sicuro.
-- Nome utente e password si cambiano in **Impostazioni e account**
-  (serve la password attuale). Vengono conservati solo come hash.
+### Primo avvio
+
+NutriPath si apre direttamente sulla Dashboard, senza registrazione né accesso. Lo studio parte vuoto, senza dati di esempio.
 
 ### Dove stanno i dati
 ```
@@ -67,7 +58,7 @@ C:\Programmi\NutriPath\
   logo.png
   dati\
     nutripath-dati.json      TUTTI i dati: clienti, piani, misurazioni,
-                             agenda, fatture e hash dell'account
+                             agenda e fatture
   backup\
     nutripath-dati-AAAAMMGG-HHMMSS.json   copie automatiche datate
                              (almeno una al giorno, ultime 10)
@@ -96,7 +87,7 @@ quella incorporata nell'exe. Si aggiorna l'app, non il binario
 ### Backup, spostamento, disinstallazione
 - **Backup completo:** copia l'intera cartella `C:\Programmi\NutriPath`
   (o almeno `dati\` e `backup\`) su un altro disco. In più, dall'app puoi
-  esportare un backup JSON in **Impostazioni e account**.
+  esportare un backup JSON in **Impostazioni**.
 - **Spostamento su un altro PC:** installa con `NutriPath-Setup.exe` sul
   nuovo PC, poi copia la tua cartella `dati\` (e `backup\`) nella nuova
   installazione.
@@ -108,11 +99,11 @@ quella incorporata nell'exe. Si aggiorna l'app, non il binario
 
 ---
 
-## 2. Versione web DEMO (senza login)
+## 2. Versione web DEMO
 
 ### Accesso
 Apri **<https://sciascillo.github.io/nutripath/>** nel browser. Non serve
-installare nulla, **non serve registrarsi e non c'è nessun login**: entri
+installare nulla, entri
 subito nella Dashboard della **DEMO**, riconoscibile dal badge **DEMO** e
 dal banner giallo presente in ogni schermata, nelle stampe e nelle fatture.
 
@@ -130,7 +121,7 @@ chiave separata dedicata alla DEMO:
 - cambiando browser o dispositivo trovi una DEMO nuova;
 - cancellando i dati di navigazione del sito perdi le tue prove;
 - nessun dato viene inviato a server: la pagina è statica;
-- **non inserire clienti reali**: non c'è login, non ci sono backup
+- **non inserire clienti reali**: non ci sono backup
   automatici e i dati possono sparire.
 
 L'export JSON della DEMO si chiama `nutripath-DEMO-backup-….json` per non
@@ -143,7 +134,7 @@ confonderlo con i backup veri.
 | | Installabile (Windows) | Web DEMO |
 |---|---|---|
 | Avvio | Collegamento Desktop / menu Start | Link nel browser |
-| Login | Registrazione al primo avvio, login a ogni avvio | **Nessun login** |
+| Accesso | Apertura diretta | Apertura diretta |
 | Dati iniziali | Studio vuoto, nessun dato di esempio | Clienti e dati di esempio fittizi |
 | Dati | File `dati\nutripath-dati.json` in `C:\Programmi\NutriPath` | Memoria locale del browser (chiave DEMO) |
 | Backup automatici | Sì, datati in `backup\` (ultime 10) | No: ripristina dati demo o esporta JSON |
@@ -171,7 +162,7 @@ PDF, tema chiaro/scuro, interfaccia in italiano o inglese (selettore IT/EN in al
 NutriPath parte in italiano. Con il selettore **Lingua / Language** (schermata di accesso, barra laterale/topbar e Impostazioni) puoi passare all'inglese in qualsiasi momento: navigazione, viste, form, messaggi e stampe cambiano lingua, la scelta resta salvata su quel dispositivo/browser e i tuoi dati non vengono modificati.
 
 ## 6. Privacy
-NutriPath è locale: account (solo hash, solo versione installabile), clienti
+NutriPath è locale: clienti
 e dati restano sul tuo dispositivo. L'unica connessione in uscita della
 versione installabile è il controllo aggiornamenti su GitHub, che scarica
 solo il codice dell'app e non invia dati. La versione web DEMO scarica la
