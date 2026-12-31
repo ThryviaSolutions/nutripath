@@ -12,5 +12,5 @@
     "test": "node --test tests/*.test.mjs"
   },
   "type": "module",
-  "version": "0.2.23-prova"
+  "version": "0.2.24-prova"
 }
