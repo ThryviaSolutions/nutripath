@@ -1,11 +1,38 @@
 /* ============ editor di stampa ============ */
+function printPlansForClient(clientId){
+  return S.plans.filter(function(p){return !p.isTemplate&&p.clientId===clientId});
+}
+function printClientObj(){
+  var client=byId(S.clients,UI.printClientId);
+  if(client)return client;
+  var active=activePlanObj();
+  client=active?byId(S.clients,active.clientId):null;
+  if(!client)client=S.clients.find(function(c){return printPlansForClient(c.id).length})||S.clients[0]||null;
+  UI.printClientId=client?client.id:null;
+  return client;
+}
+function selectPrintClient(name){
+  var q=String(name||"").trim().toLowerCase();
+  var client=S.clients.find(function(c){return String(c.name||"").trim().toLowerCase()===q});
+  if(!client)return;
+  UI.printClientId=client.id;
+  var plans=printPlansForClient(client.id);
+  UI.activePlan=plans.length?plans[0].id:null;
+  if(UI.activePlan&&UI.openPlans.indexOf(UI.activePlan)<0)UI.openPlans.push(UI.activePlan);
+  render();
+}
 function viewPrint(){
   var ps=S.printSettings;
-  var plan=activePlanObj()||S.plans.find(function(p){return !p.isTemplate})||S.plans[0];
+  var client=printClientObj();
+  var clientPlans=client?printPlansForClient(client.id):[];
+  var plan=clientPlans.find(function(p){return p.id===UI.activePlan})||clientPlans[0]||null;
+  if(plan){UI.activePlan=plan.id;if(UI.openPlans.indexOf(plan.id)<0)UI.openPlans.push(plan.id)}
   var h="<h1>Editor di stampa</h1><p class=\"muted\">Prepara il piano da stampare o salvare in PDF dalla finestra di stampa del browser (destinazione: Salva come PDF).</p>"
     +'<section class="card"><div class="grid g3">'
-    +fld("Piano da stampare",'<select onchange="openPlanSilent(this.value)">'
-      +S.plans.map(function(p){return '<option value="'+p.id+'"'+(plan&&p.id===plan.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>")
+    +fld("Cliente",'<input list="print-clients" value="'+esc(client?client.name:"")+'" placeholder="Cerca cliente…" autocomplete="off" oninput="selectPrintClient(this.value)" onchange="selectPrintClient(this.value)">'
+      +'<datalist id="print-clients">'+S.clients.map(function(c){return '<option value="'+esc(c.name)+'"></option>'}).join("")+'</datalist>')
+    +fld("Piano da stampare",'<select onchange="openPlanSilent(this.value)"'+(clientPlans.length?"":" disabled")+'>'
+      +(clientPlans.length?clientPlans.map(function(p){return '<option value="'+p.id+'"'+(plan&&p.id===plan.id?" selected":"")+">"+esc(p.name)+"</option>"}).join(""):'<option>Nessun piano per questo cliente</option>')+"</select>")
     +fld("Nome studio (intestazione)",'<input value="'+esc(S.studio.name)+'" onchange="S.studio.name=this.value;save();render()">')
     +fld("Logo testuale (sigla)",'<input value="'+esc(S.studio.logo)+'" maxlength="4" onchange="S.studio.logo=this.value;save();render()">')
     +fld("Orientamento",'<select onchange="S.printSettings.orientation=this.value;save();render()">'
@@ -15,10 +42,10 @@ function viewPrint(){
       +'<option value="griglia"'+(ps.layout==="griglia"?" selected":"")+'>Griglia (pasti affiancati)</option>'
       +'<option value="tabella"'+(ps.layout==="tabella"?" selected":"")+">Tabella (elenco completo)</option></select>")
     +fld("Colore principale",'<input type="color" value="'+esc(ps.color)+'" onchange="S.printSettings.color=this.value;S.studio.color=this.value;save();render()">')
-    +'</div><button class="btn" onclick="printPlan()">Stampa / salva PDF</button> '
+    +'</div><button class="btn" onclick="printPlan()"'+(plan?"":" disabled")+'>Stampa / salva PDF</button> '
     +'<span class="small muted">Anteprima qui sotto, esattamente come verrà stampata.</span></section>';
   h+='<section class="card" style="margin-top:14px"><h2>Anteprima</h2><div style="border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;color:#111">'
-    +(plan?planPrintHtml(plan):'<p>Nessun piano disponibile.</p>')+"</div></section>";
+    +(plan?planPrintHtml(plan):'<p>Nessun piano per questo cliente.</p>')+"</div></section>";
   return h;
 }
 function openPlanSilent(id){
@@ -118,7 +145,9 @@ function doPrint(html){
   window.print();
 }
 function printPlan(){
-  var plan=activePlanObj()||S.plans[0];
+  var client=printClientObj();
+  var plans=client?printPlansForClient(client.id):[];
+  var plan=plans.find(function(p){return p.id===UI.activePlan})||plans[0]||null;
   if(!plan){toast("Nessun piano da stampare");return}
   doPrint(planPrintHtml(plan));
 }
