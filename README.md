@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Italiano</strong> · <a href="#english">English</a><br>
-  <a href="https://sciascillo.github.io/nutripath/"><strong>▶ Apri la DEMO web / Open the web DEMO</strong></a> ·
+  <a href="https://thryviasolutions.github.io/nutripath/"><strong>▶ Apri la DEMO web / Open the web DEMO</strong></a> ·
   <a href="NutriPath-Setup.exe"><strong>💻 Scarica NutriPath-Setup.exe / Download the installer</strong></a>
 </p>
 
@@ -22,7 +22,7 @@
 
 ### ▶ NutriPath DEMO (versione web, senza login)
 
-**[https://sciascillo.github.io/nutripath/](https://sciascillo.github.io/nutripath/)**
+**[https://thryviasolutions.github.io/nutripath/](https://thryviasolutions.github.io/nutripath/)**
 
 La versione web è una **DEMO**: si apre subito, **senza login e senza registrazione**, con clienti e dati di esempio completamente fittizi per esplorare tutte le funzioni. I dati della DEMO restano solo nella memoria locale di quel browser e **non va usata per clienti reali**. Da *Impostazioni DEMO* puoi ripristinare i dati di esempio in qualsiasi momento.
 
@@ -65,7 +65,7 @@ Istruzioni complete per entrambe le versioni: **[ISTRUZIONI-INSTALLAZIONE.md](IS
 
 ### ▶ NutriPath DEMO (web version, no login)
 
-**[https://sciascillo.github.io/nutripath/](https://sciascillo.github.io/nutripath/)**
+**[https://thryviasolutions.github.io/nutripath/](https://thryviasolutions.github.io/nutripath/)**
 
 The web version is a **DEMO**: it opens immediately, **with no login and no registration**, with completely fictional sample clients and data so you can explore every feature. DEMO data stays only in that browser's local storage and **must not be used for real clients**. You can restore the sample data at any time from *DEMO Settings*.
 
