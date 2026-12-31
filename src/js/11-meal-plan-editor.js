@@ -175,7 +175,7 @@ function foodBlockHtml(plan,day,meal,it,ii,client,altId){
   var t=itemTotals(it),hit=excludedHit(client,f);
   var editing=UI.editingFoodItem&&UI.editingFoodItem.mealId===meal.id&&UI.editingFoodItem.itemId===it.id;
   var selected=typeof NP_COPY_SELECTION!=='undefined'&&NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='foods'&&NP_COPY_SELECTION.mealId===meal.id&&(NP_COPY_SELECTION.altId||null)===(altId||null)&&NP_COPY_SELECTION.itemIds.indexOf(it.id)>=0;
-  var h='<article class="food-block'+(selected?' copy-selected':'')+'" tabindex="0" onclick="selectCopyFood(event,\''+meal.id+'\',\''+it.id+'\',\''+oid+'\')" data-food-block="'+it.id+'" '
+  var h='<article class="food-block'+(selected?' copy-selected':'')+'" tabindex="0" onclick="selectCopyFood(event,\''+meal.id+'\',\''+it.id+'\',\''+oid+'\')" onpointerdown="foodSelectPointerDown(event,\''+meal.id+'\',\''+it.id+'\',\''+oid+'\')" onpointerup="foodSelectPointerUp(event,\''+meal.id+'\',\''+it.id+'\',\''+oid+'\')" data-food-block="'+it.id+'" '
     +'ondragover="foodBlockDragOver(event,this)" ondragleave="foodBlockDragLeave(event,this)" '
     +'ondrop="dropFoodOnBlock(event,\''+meal.id+'\',\''+it.id+'\',\''+oid+'\')" aria-label="'+esc(f.name)+'">'
     +'<div class="food-block-head">'
@@ -342,8 +342,9 @@ function paintCopySelection(){
       if(panel)panel.classList.add('copy-selected');
     }
     if(NP_COPY_SELECTION.type==='foods'){
+      var scope=document.querySelector('.meal-option-panel[data-meal-id="'+NP_COPY_SELECTION.mealId+'"][data-alt-id="'+(NP_COPY_SELECTION.altId||'')+'"]')||document;
       NP_COPY_SELECTION.itemIds.forEach(function(iid){
-        var el=document.querySelector('[data-food-block="'+iid+'"]');
+        var el=scope.querySelector('[data-food-block="'+iid+'"]');
         if(el)el.classList.add('copy-selected');
       });
     }
@@ -352,7 +353,26 @@ function paintCopySelection(){
   var el=document.querySelector('.meal[data-meal-id="'+NP_COPY_SELECTION.mealId+'"]');
   if(el)el.classList.add('copy-selected');
 }
+var NP_FOOD_CLICK_CANDIDATE=null;
+var NP_SUPPRESS_FOOD_CLICK=null;
+function foodSelectPointerDown(event,mid,iid,altId){
+  if(event.button!==undefined&&event.button!==0)return;
+  if(event.target&&event.target.closest&&event.target.closest('button,input,select,textarea,a')){NP_FOOD_CLICK_CANDIDATE=null;return}
+  NP_FOOD_CLICK_CANDIDATE={mealId:mid,itemId:iid,altId:altId||null,x:event.clientX||0,y:event.clientY||0,pointerId:event.pointerId};
+}
+function foodSelectPointerUp(event,mid,iid,altId){
+  var c=NP_FOOD_CLICK_CANDIDATE;NP_FOOD_CLICK_CANDIDATE=null;
+  if(!c||c.mealId!==mid||c.itemId!==iid||c.altId!==(altId||null))return;
+  if(c.pointerId!==undefined&&event.pointerId!==undefined&&c.pointerId!==event.pointerId)return;
+  if(Math.abs((event.clientX||0)-c.x)>8||Math.abs((event.clientY||0)-c.y)>8)return;
+  if(event.target&&event.target.closest&&event.target.closest('button,input,select,textarea,a'))return;
+  NP_SUPPRESS_FOOD_CLICK={mealId:mid,itemId:iid,altId:altId||null,until:Date.now()+700};
+  selectCopyFood(event,mid,iid,altId);
+}
 function selectCopyFood(event,mid,iid,altId){
+  if(event&&event.type==='click'&&NP_SUPPRESS_FOOD_CLICK&&NP_SUPPRESS_FOOD_CLICK.mealId===mid&&NP_SUPPRESS_FOOD_CLICK.itemId===iid&&NP_SUPPRESS_FOOD_CLICK.altId===(altId||null)&&Date.now()<NP_SUPPRESS_FOOD_CLICK.until){
+    NP_SUPPRESS_FOOD_CLICK=null;event.stopPropagation();return;
+  }
   if(event)event.stopPropagation();
   if(event&&event.target&&event.target.closest&&event.target.closest('button,input,select,textarea,a'))return;
   altId=altId||null;
