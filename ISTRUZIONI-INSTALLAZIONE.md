@@ -5,7 +5,7 @@ NutriPath — Coaching & Clinical Platform è disponibile in due versioni:
 - **Versione installabile per Windows**: la versione vera, per lavorare con
   i clienti. Apertura diretta senza accesso, dati in file
   in `C:\Programmi\NutriPath\dati` con backup automatici.
-- **Versione web DEMO**: https://sciascillo.github.io/nutripath/ — si apre
+- **Versione web DEMO**: https://thryviasolutions.github.io/nutripath/ — si apre
   subito con dati di esempio fittizi salvati solo in quel
   browser. Serve a provare l'app: **non usarla per clienti reali**.
 
@@ -76,7 +76,7 @@ con la stessa struttura e lo scrive nel log.
 
 ### Aggiornamenti automatici
 A ogni avvio l'exe controlla GitHub
-(<https://github.com/sciascillo/nutripath>, repository pubblico, nessun token)
+(<https://github.com/ThryviaSolutions/nutripath>, repository pubblico, nessun token)
 e se l'app è cambiata scarica la nuova `index.html` in `app\`. Accetta solo
 versioni con salvataggio dati su file, così un aggiornamento non può mai
 farti perdere i dati in cartella. Offline usa l'ultima copia in `app\` o
@@ -102,7 +102,7 @@ quella incorporata nell'exe. Si aggiorna l'app, non il binario
 ## 2. Versione web DEMO
 
 ### Accesso
-Apri **<https://sciascillo.github.io/nutripath/>** nel browser. Non serve
+Apri **<https://thryviasolutions.github.io/nutripath/>** nel browser. Non serve
 installare nulla, entri
 subito nella Dashboard della **DEMO**, riconoscibile dal badge **DEMO** e
 dal banner giallo presente in ogni schermata, nelle stampe e nelle fatture.
