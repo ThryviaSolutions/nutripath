@@ -337,8 +337,10 @@ function paintCopySelection(){
   document.querySelectorAll('.copy-selected').forEach(function(el){el.classList.remove('copy-selected')});
   if(!NP_COPY_SELECTION)return;
   if(NP_COPY_SELECTION.type==='foods'||NP_COPY_SELECTION.type==='set'){
-    var panel=document.querySelector('.meal-option-panel[data-meal-id="'+NP_COPY_SELECTION.mealId+'"][data-alt-id="'+(NP_COPY_SELECTION.altId||'')+'"]');
-    if(panel)panel.classList.add('copy-selected');
+    if(NP_COPY_SELECTION.type==='set'){
+      var panel=document.querySelector('.meal-option-panel[data-meal-id="'+NP_COPY_SELECTION.mealId+'"][data-alt-id="'+(NP_COPY_SELECTION.altId||'')+'"]');
+      if(panel)panel.classList.add('copy-selected');
+    }
     if(NP_COPY_SELECTION.type==='foods'){
       NP_COPY_SELECTION.itemIds.forEach(function(iid){
         var el=document.querySelector('[data-food-block="'+iid+'"]');
@@ -352,7 +354,7 @@ function paintCopySelection(){
 }
 function selectCopyFood(event,mid,iid,altId){
   if(event)event.stopPropagation();
-  if(event&&event.target&&event.target.closest&&event.target.closest('button,select,textarea,a'))return;
+  if(event&&event.target&&event.target.closest&&event.target.closest('button,input,select,textarea,a'))return;
   altId=altId||null;
   if(NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='set'&&NP_COPY_SELECTION.mealId===mid&&(NP_COPY_SELECTION.altId||null)===altId){
     var setMeal=findMeal(mid),setItems=setMeal?variantItems(setMeal,altId):[];
@@ -387,12 +389,14 @@ function selectCopyFood(event,mid,iid,altId){
 function selectCopySet(event,mid,altId){
   if(event)event.stopPropagation();
   if(event&&event.target&&event.target.closest&&event.target.closest('.food-block,button,input,select,textarea,a,summary'))return;
-  NP_COPY_SELECTION={type:'set',mealId:mid,altId:altId||null};
+  if(NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='set'&&NP_COPY_SELECTION.mealId===mid&&(NP_COPY_SELECTION.altId||null)===(altId||null))NP_COPY_SELECTION=null;
+  else NP_COPY_SELECTION={type:'set',mealId:mid,altId:altId||null};
   paintCopySelection();
 }
 function selectCopyMeal(event,mid){
-  if(event&&event.target&&event.target.closest&&event.target.closest('.food-block'))return;
-  NP_COPY_SELECTION={type:'meal',mealId:mid};
+  if(event&&event.target&&event.target.closest&&event.target.closest('.food-block,.meal-option-panel,button,input,select,textarea,a,summary'))return;
+  if(NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='meal'&&NP_COPY_SELECTION.mealId===mid)NP_COPY_SELECTION=null;
+  else NP_COPY_SELECTION={type:'meal',mealId:mid};
   paintCopySelection();
 }
 function copyPayloadFromSelection(){
