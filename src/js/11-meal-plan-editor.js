@@ -396,7 +396,7 @@ document.addEventListener('pointerup',function(event){
   var c=NP_FOOD_CLICK_CANDIDATE;NP_FOOD_CLICK_CANDIDATE=null;
   if(!c)return;
   if(c.pointerId!==undefined&&event.pointerId!==undefined&&c.pointerId!==event.pointerId)return;
-  var moved=Math.abs((event.clientX||0)-c.x)>8||Math.abs((event.clientY||0)-c.y)>8;
+  var moved=Math.abs((event.clientX||0)-c.x)>24||Math.abs((event.clientY||0)-c.y)>24;
   if(!c.dragged&&!moved){
     selectCopyFood({type:'click-complete',target:event.target,shiftKey:c.shiftKey,preventDefault:function(){},stopPropagation:function(){}},c.mealId,c.itemId,c.altId,true);
     c.handled=true;

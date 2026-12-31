@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	appVersion             = "0.2.22-prova"
+	appVersion             = "0.2.23-prova"
 	dataFormat             = "nutripath-data"
 	supportedSchemaVersion = 2
 )
@@ -108,7 +108,7 @@ func main() {
 	server, listener, err := a.listen(*port)
 	if err != nil {
 		// Se NutriPath è già avviata, apri quella istanza invece di crearne una seconda.
-		if existing := existingNutriPathURL(*port); existing != "" {
+		if existing := existingNutriPathURL(*port,a.installDir); existing != "" {
 			fmt.Printf("NutriPath è già in esecuzione: %s\n", existing)
 			if !*noBrowser {
 				a.openBrowser(existing)
@@ -185,7 +185,7 @@ func (a *app) listen(firstPort int) (*http.Server, net.Listener, error) {
 			return server, listener, nil
 		}
 		lastErr = err
-		if existingNutriPathURL(port) != "" {
+		if existingNutriPathURL(port,a.installDir) != "" {
 			return nil, nil, err
 		}
 		a.logf("Porta %d occupata da un altro programma; provo la successiva.", port)
@@ -193,7 +193,7 @@ func (a *app) listen(firstPort int) (*http.Server, net.Listener, error) {
 	return nil, nil, fmt.Errorf("nessuna porta libera tra %d e %d: %w", firstPort, firstPort+9, lastErr)
 }
 
-func existingNutriPathURL(port int) string {
+func existingNutriPathURL(port int, installDir string) string {
 	client := &http.Client{Timeout: 700 * time.Millisecond}
 	url := fmt.Sprintf("http://127.0.0.1:%d", port)
 	response, err := client.Get(url + "/api/health")
@@ -202,14 +202,22 @@ func existingNutriPathURL(port int) string {
 	}
 	defer response.Body.Close()
 	var payload struct {
-		App string `json:"app"`
+		App        string `json:"app"`
+		Version    string `json:"version"`
+		InstallDir string `json:"installDir"`
 	}
-	if response.StatusCode != http.StatusOK || json.NewDecoder(response.Body).Decode(&payload) != nil || payload.App != "NutriPath" {
+	if response.StatusCode != http.StatusOK || json.NewDecoder(response.Body).Decode(&payload) != nil || payload.App != "NutriPath" || payload.Version != appVersion || !samePath(payload.InstallDir,installDir) {
 		return ""
 	}
 	return url + "/"
 }
 
+func samePath(a,b string) bool {
+	if a==""||b=="" { return false }
+	aa,err1:=filepath.Abs(a);bb,err2:=filepath.Abs(b)
+	if err1!=nil||err2!=nil { return false }
+	return strings.EqualFold(filepath.Clean(aa),filepath.Clean(bb))
+}
 func (a *app) logf(format string, args ...any) {
 	line := time.Now().UTC().Format(time.RFC3339) + " " + fmt.Sprintf(format, args...) + "\n"
 	file, err := os.OpenFile(a.logFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
@@ -230,7 +238,7 @@ func (a *app) handle(w http.ResponseWriter, r *http.Request) {
 	case r.URL.Path == "/api/health" && r.Method == http.MethodGet:
 		a.sendJSON(w, http.StatusOK, map[string]any{
 			"ok": true, "app": "NutriPath", "version": appVersion,
-			"dataPath": "dati/nutripath-dati.json",
+			"dataPath": "dati/nutripath-dati.json", "installDir": a.installDir,
 		})
 	case r.URL.Path == "/api/data":
 		if r.Header.Get("X-NutriPath-Bridge") != "1" {
