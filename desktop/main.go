@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	appVersion             = "0.2.29-prova"
+	appVersion             = "0.2.30-prova"
 	dataFormat             = "nutripath-data"
 	supportedSchemaVersion = 2
 )

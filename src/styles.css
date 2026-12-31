@@ -280,3 +280,6 @@ body.dark .demobanner{background:repeating-linear-gradient(45deg,#33290f,#33290f
 .backbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:var(--shadow)}
 .backbtn:hover:not(:disabled){background:var(--panel2)}
 .backbtn:disabled{opacity:.38;cursor:default;box-shadow:none}
+
+.plan-row{cursor:pointer}
+.plan-row:hover td{background:var(--panel2)}

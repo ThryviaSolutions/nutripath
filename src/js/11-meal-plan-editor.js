@@ -5,6 +5,11 @@ function newPlanFor(clientId){
       {id:uid(),name:"Colazione",items:[],altMeals:[]},{id:uid(),name:"Pranzo",items:[],altMeals:[]},{id:uid(),name:"Cena",items:[],altMeals:[]}]}]};
   S.plans.push(p);save();openPlan(p.id);toast("Nuovo piano creato");
 }
+function openPlanDblClick(event,id){
+  if(UI.renamingPlanId===id)return;
+  if(event.target.closest("button,input,select,textarea,a"))return;
+  openPlan(id);
+}
 function openPlan(id){
   if(UI.openPlans.indexOf(id)<0)UI.openPlans.push(id);
   UI.activePlan=id;go("piani");
@@ -95,7 +100,7 @@ function viewPlans(){
   else{
     h+='<div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
     clientPlans.forEach(function(p){
-      h+="<tr><td>"+planNameCell(p)+"</td>"
+      h+='<tr class="plan-row" title="Doppio clic per aprire" ondblclick="openPlanDblClick(event,\''+p.id+'\')"><td>'+planNameCell(p)+"</td>"
         +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
         +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
         +'<button class="btn soft sm" title="Rinomina piano" aria-label="Rinomina '+esc(p.name)+'" onclick="startRenamePlan(\''+p.id+'\')">✎</button> '
@@ -107,7 +112,7 @@ function viewPlans(){
   if(templates.length){
     h+='<h3 style="margin-top:16px">Modelli</h3><div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
     templates.forEach(function(p){
-      h+="<tr><td>"+planNameCell(p)+"</td>"
+      h+='<tr class="plan-row" title="Doppio clic per aprire" ondblclick="openPlanDblClick(event,\''+p.id+'\')"><td>'+planNameCell(p)+"</td>"
         +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
         +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
         +'<button class="btn soft sm" title="Rinomina piano" aria-label="Rinomina '+esc(p.name)+'" onclick="startRenamePlan(\''+p.id+'\')">✎</button> '
