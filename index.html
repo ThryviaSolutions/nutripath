@@ -1780,6 +1780,15 @@ document.addEventListener('pointerup',function(event){
   if(c.handled)NP_SUPPRESS_FOOD_CLICK={mealId:c.mealId,itemId:c.itemId,altId:c.altId};
 },true);
 document.addEventListener('pointercancel',function(){NP_FOOD_CLICK_CANDIDATE=null},true);
+/* Il click che segue un clic alimento già gestito non deve mai arrivare
+   al riquadro o al pasto, anche se nel frattempo la scheda si è ridisegnata
+   e il bersaglio sotto il mouse è cambiato. */
+document.addEventListener('click',function(event){
+  if(!NP_SUPPRESS_FOOD_CLICK)return;
+  NP_SUPPRESS_FOOD_CLICK=null;
+  event.stopPropagation();
+  event.preventDefault();
+},true);
 function selectCopyFood(event,mid,iid,altId,force){
   if(event&&event.type==='click'&&NP_SUPPRESS_FOOD_CLICK&&NP_SUPPRESS_FOOD_CLICK.mealId===mid&&NP_SUPPRESS_FOOD_CLICK.itemId===iid&&NP_SUPPRESS_FOOD_CLICK.altId===(altId||null)){
     NP_SUPPRESS_FOOD_CLICK=null;event.stopPropagation();return;
@@ -1819,13 +1828,20 @@ function selectCopyFood(event,mid,iid,altId,force){
 }
 function selectCopySet(event,mid,altId){
   if(event)event.stopPropagation();
-  if(event&&event.target&&event.target.closest&&event.target.closest('.food-block,button,input,select,textarea,a,summary'))return;
+  if(!event||!event.target||!event.target.closest)return;
+  if(event.target.closest('.food-block,button,input,select,textarea,a,summary,.add-food-bar,.copybox'))return;
+  /* Regola fissa: il sottogruppo si seleziona solo dalla sua intestazione
+     o dall'area vuota degli alimenti, mai dal resto del riquadro. */
+  if(!event.target.closest('.meal-option-head,.food-empty')&&!event.target.classList.contains('food-blocks'))return;
   if(NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='set'&&NP_COPY_SELECTION.mealId===mid&&(NP_COPY_SELECTION.altId||null)===(altId||null))NP_COPY_SELECTION=null;
   else NP_COPY_SELECTION={type:'set',mealId:mid,altId:altId||null};
   paintCopySelection();
 }
 function selectCopyMeal(event,mid){
-  if(event&&event.target&&event.target.closest&&event.target.closest('.food-block,.meal-option-panel,button,input,select,textarea,a,summary'))return;
+  if(!event||!event.target||!event.target.closest)return;
+  if(event.target.closest('button,input,select,textarea,a,summary'))return;
+  /* Regola fissa: il pasto intero si seleziona solo dalla sua intestazione. */
+  if(!event.target.closest('.meal > header'))return;
   if(NP_COPY_SELECTION&&NP_COPY_SELECTION.type==='meal'&&NP_COPY_SELECTION.mealId===mid)NP_COPY_SELECTION=null;
   else NP_COPY_SELECTION={type:'meal',mealId:mid};
   paintCopySelection();
