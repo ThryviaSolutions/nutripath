@@ -3,6 +3,36 @@ var UI={view:"dashboard",measEditId:null,clientId:null,openPlans:[],activePlan:n
   timelineClient:"",timelineMode:"elenco",timelineMonth:todayISO().slice(0,7),
   moduleFill:null,printClientId:null,planClientId:null,renamingPlanId:null,reportClient:"",reportField:"",agendaFilter:"",libraryFilter:"",invoiceId:null,
   suggester:null,editingFoodItem:null,mealVariantView:{},smart:{kcal:"",p:"",c:"",g:""},calc:{}};
+var NP_NAV_HISTORY=[],NP_NAV_LAST=null,NP_NAV_RESTORING=false;
+function navSnapshot(){
+  return {view:UI.view,clientId:UI.clientId,activePlan:UI.activePlan,openPlans:UI.openPlans.slice(),
+    activeDay:JSON.parse(JSON.stringify(UI.activeDay||{})),invoiceId:UI.invoiceId,
+    moduleFill:UI.moduleFill?JSON.parse(JSON.stringify(UI.moduleFill)):null,
+    measEditId:UI.measEditId,planClientId:UI.planClientId,printClientId:UI.printClientId};
+}
+function navSignature(state){return JSON.stringify(state)}
+function trackNavigation(){
+  var current=navSnapshot(),sig=navSignature(current);
+  if(NP_NAV_LAST&&NP_NAV_LAST.sig!==sig&&!NP_NAV_RESTORING){
+    NP_NAV_HISTORY.push(NP_NAV_LAST.state);
+    if(NP_NAV_HISTORY.length>50)NP_NAV_HISTORY.shift();
+  }
+  NP_NAV_LAST={state:current,sig:sig};
+}
+function goBack(){
+  var prev=NP_NAV_HISTORY.pop();if(!prev)return;
+  NP_NAV_RESTORING=true;
+  UI.view=prev.view;UI.clientId=prev.clientId;UI.activePlan=prev.activePlan;
+  UI.openPlans=prev.openPlans.slice();UI.activeDay=JSON.parse(JSON.stringify(prev.activeDay||{}));
+  UI.invoiceId=prev.invoiceId;UI.moduleFill=prev.moduleFill?JSON.parse(JSON.stringify(prev.moduleFill)):null;
+  UI.measEditId=prev.measEditId;UI.planClientId=prev.planClientId;UI.printClientId=prev.printClientId;
+  UI.editingFoodItem=null;UI.suggester=null;UI.renamingPlanId=null;
+  render();window.scrollTo(0,0);NP_NAV_RESTORING=false;
+}
+function backButtonHtml(){
+  return '<div class="backrow"><button class="backbtn" onclick="goBack()" title="Torna alla scheda precedente" aria-label="Torna alla scheda precedente"'
+    +(NP_NAV_HISTORY.length?"":" disabled")+'>←</button></div>';
+}
 function go(view){UI.view=view;$("side").classList.remove("open");render();window.scrollTo(0,0)}
 /* Pulsanti della barra laterale: tornano sempre alla scheda principale
    della sezione, chiudendo dettaglio cliente, editor piano, fattura,
@@ -63,6 +93,7 @@ function exportJSON(){
   toast("Backup JSON scaricato");
 }
 function render(){
+  trackNavigation();
   renderNav();
   var v=UI.view,m=$("main");
   if(v==="home")m.innerHTML=viewDashboard();
@@ -81,6 +112,7 @@ function render(){
   else if(v==="account")m.innerHTML=viewAccount();
   else if(v==="funzioni")m.innerHTML=viewFaq();
   else m.innerHTML=viewDashboard();
+  m.innerHTML=backButtonHtml()+m.innerHTML;
   if(NP_DEMO)m.innerHTML=demoBannerHtml()+m.innerHTML;
   applyLogos();npTranslateDOM(document.getElementById("shell"));if(typeof paintCopySelection==="function")paintCopySelection();
 }
