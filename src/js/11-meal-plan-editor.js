@@ -29,6 +29,24 @@ function foodByName(name){
   name=(name||"").trim().toLowerCase();
   return S.foods.find(function(f){return f.name.toLowerCase()===name||npTranslateText(f.name).toLowerCase()===name})||null;
 }
+function plansForClient(clientId){
+  return S.plans.filter(function(p){return !p.isTemplate&&p.clientId===clientId});
+}
+function planClientObj(){
+  var client=byId(S.clients,UI.planClientId);
+  if(client)return client;
+  var active=activePlanObj();
+  client=active&&!active.isTemplate?byId(S.clients,active.clientId):null;
+  if(!client)client=S.clients.find(function(c){return plansForClient(c.id).length})||S.clients[0]||null;
+  UI.planClientId=client?client.id:null;
+  return client;
+}
+function selectPlanClient(name){
+  var q=String(name||"").trim().toLowerCase();
+  var client=S.clients.find(function(c){return String(c.name||"").trim().toLowerCase()===q});
+  if(!client)return;
+  UI.planClientId=client.id;render();
+}
 function viewPlans(){
   var h="<h1>Editor piani alimentari</h1>";
   h+=foodDatalist();
@@ -44,22 +62,39 @@ function viewPlans(){
   var plan=activePlanObj();
   if(plan)h+=planEditor(plan);
   else h+='<div class="empty">Nessun piano aperto. Scegline uno dall\'elenco qui sotto o creane uno nuovo.</div>';
-  /* elenco piani e modelli */
-  h+='<section class="card" id="planpicker" style="margin-top:18px"><div class="row between"><h2>Piani e modelli salvati</h2>'
-    +'<div class="row"><select id="newplanclient" style="width:auto">'+S.clients.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+"</option>"}).join("")+"</select>"
-    +'<button class="btn" onclick="newPlanFor(document.getElementById(\'newplanclient\').value)">Nuovo piano</button>'
+  /* elenco piani del cliente selezionato */
+  var planClient=planClientObj();
+  var clientPlans=planClient?plansForClient(planClient.id):[];
+  var templates=S.plans.filter(function(p){return p.isTemplate});
+  h+='<section class="card" id="planpicker" style="margin-top:18px"><div class="row between"><h2>Piani del cliente</h2>'
+    +'<div class="row"><input list="plan-clients" value="'+esc(planClient?planClient.name:"")+'" placeholder="Cerca cliente…" autocomplete="off" style="width:auto;min-width:220px" oninput="selectPlanClient(this.value)" onchange="selectPlanClient(this.value)">'
+    +'<datalist id="plan-clients">'+S.clients.map(function(c){return '<option value="'+esc(c.name)+'"></option>'}).join("")+'</datalist>'
+    +'<button class="btn" onclick="newPlanFor(UI.planClientId)"'+(planClient?"":" disabled")+'>Nuovo piano</button>'
     +'<button class="btn ghost" onclick="newTemplate()">Nuovo modello</button></div></div>';
-  if(!S.plans.length)h+='<p class="muted">Nessun piano salvato.</p>';
-  h+='<div class="tblwrap"><table><tr><th>Nome</th><th>Cliente</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
-  S.plans.forEach(function(p){
-    h+="<tr><td><strong>"+esc(p.name)+"</strong>"+(p.isTemplate?' <span class="chip">modello</span>':"")+"</td><td>"+(p.isTemplate?"—":esc(clientName(p.clientId)))+"</td>"
-      +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
-      +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
-      +'<button class="btn soft sm" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
-      +(p.isTemplate?'<button class="btn soft sm" onclick="applyTemplate(\''+p.id+'\')">Usa per cliente…</button> ':"")
-      +'<button class="btn danger sm" onclick="deletePlan(\''+p.id+'\')">Elimina</button></td></tr>';
-  });
-  h+="</table></div>";
+  if(!clientPlans.length)h+='<p class="muted">Nessun piano per questo cliente.</p>';
+  else{
+    h+='<div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
+    clientPlans.forEach(function(p){
+      h+="<tr><td><strong>"+esc(p.name)+"</strong></td>"
+        +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
+        +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
+        +'<button class="btn soft sm" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
+        +'<button class="btn danger sm" onclick="deletePlan(\''+p.id+'\')">Elimina</button></td></tr>';
+    });
+    h+="</table></div>";
+  }
+  if(templates.length){
+    h+='<h3 style="margin-top:16px">Modelli</h3><div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
+    templates.forEach(function(p){
+      h+="<tr><td><strong>"+esc(p.name)+"</strong></td>"
+        +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
+        +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
+        +'<button class="btn soft sm" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
+        +'<button class="btn soft sm" onclick="applyTemplate(\''+p.id+'\')">Usa per cliente</button> '
+        +'<button class="btn danger sm" onclick="deletePlan(\''+p.id+'\')">Elimina</button></td></tr>';
+    });
+    h+="</table></div>";
+  }
   /* pasti ricorrenti e gruppi */
   h+='<div class="grid g2" style="margin-top:14px"><div><h3>Pasti ricorrenti salvati</h3>';
   if(!S.mealTemplates.length)h+='<p class="muted small">Nessun pasto ricorrente. Salva un pasto dall\'editor con “Salva come ricorrente”.</p>';
@@ -96,10 +131,10 @@ function deletePlan(id){
   });
 }
 function applyTemplate(id){
-  var sel=$("newplanclient");if(!sel||!sel.value){toast("Prima crea almeno un cliente");return}
-  var p=byId(S.plans,id);var c=reidPlan(clone(p));c.isTemplate=false;c.clientId=sel.value;
-  c.name=p.name.replace(/^Modello\s*/i,"")+" — "+clientName(sel.value);c.updated=todayISO();
-  S.plans.push(c);save();openPlan(c.id);toast("Modello applicato a "+clientName(sel.value));
+  var client=planClientObj();if(!client){toast("Prima crea almeno un cliente");return}
+  var p=byId(S.plans,id);var c=reidPlan(clone(p));c.isTemplate=false;c.clientId=client.id;
+  c.name=p.name.replace(/^Modello\s*/i,"")+" — "+client.name;c.updated=todayISO();
+  S.plans.push(c);save();openPlan(c.id);toast("Modello applicato a "+client.name);
 }
 function delMealTemplate(id){S.mealTemplates=S.mealTemplates.filter(function(m){return m.id!==id});save();render()}
 function delGroup(id){S.groups=S.groups.filter(function(g){return g.id!==id});save();render()}

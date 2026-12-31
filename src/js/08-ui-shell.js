@@ -1,7 +1,7 @@
 /* ============ stato interfaccia ============ */
 var UI={view:"dashboard",measEditId:null,clientId:null,openPlans:[],activePlan:null,activeDay:{},foodSearch:"",calcClient:"",
   timelineClient:"",timelineMode:"elenco",timelineMonth:todayISO().slice(0,7),
-  moduleFill:null,printClientId:null,reportClient:"",reportField:"",agendaFilter:"",libraryFilter:"",invoiceId:null,
+  moduleFill:null,printClientId:null,planClientId:null,reportClient:"",reportField:"",agendaFilter:"",libraryFilter:"",invoiceId:null,
   suggester:null,editingFoodItem:null,mealVariantView:{},smart:{kcal:"",p:"",c:"",g:""},calc:{}};
 function go(view){UI.view=view;$("side").classList.remove("open");render();window.scrollTo(0,0)}
 /* Pulsanti della barra laterale: tornano sempre alla scheda principale

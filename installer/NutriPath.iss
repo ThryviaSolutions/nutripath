@@ -8,7 +8,7 @@
 ; del PC, come accadrebbe in C:\Programmi.
 
 #define MyAppName "NutriPath"
-#define MyAppVersion "0.2.26"
+#define MyAppVersion "0.2.27"
 #define MyAppExeName "NutriPath.exe"
 
 [Setup]
