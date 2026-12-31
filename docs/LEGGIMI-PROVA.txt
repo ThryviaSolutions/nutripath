@@ -1,4 +1,4 @@
-NutriPath — versione locale 0.2.19
+NutriPath — versione locale 0.2.20
 ================================
 
 AVVIO
