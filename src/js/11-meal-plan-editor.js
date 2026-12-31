@@ -41,6 +41,26 @@ function planClientObj(){
   UI.planClientId=client?client.id:null;
   return client;
 }
+function startRenamePlan(id){
+  UI.renamingPlanId=id;render();
+  var input=document.getElementById("rename-plan-"+id);
+  if(input){input.focus();input.select()}
+}
+function saveRenamePlan(id){
+  var plan=byId(S.plans,id),input=document.getElementById("rename-plan-"+id);
+  if(!plan||!input)return;
+  var name=input.value.trim();
+  if(!name){toast("Il nome del piano non può essere vuoto");input.focus();return}
+  plan.name=name;plan.updated=todayISO();UI.renamingPlanId=null;save();render();toast("Piano rinominato");
+}
+function cancelRenamePlan(){UI.renamingPlanId=null;render()}
+function planNameCell(p){
+  if(UI.renamingPlanId!==p.id)return "<strong>"+esc(p.name)+"</strong>";
+  return '<span class="row"><input id="rename-plan-'+esc(p.id)+'" value="'+esc(p.name)+'" style="flex:1;min-width:180px" '
+    +'onkeydown="if(event.key===\'Enter\')saveRenamePlan(\''+p.id+'\');if(event.key===\'Escape\')cancelRenamePlan()">'
+    +'<button class="btn sm" onclick="saveRenamePlan(\''+p.id+'\')">Salva</button>'
+    +'<button class="btn soft sm" onclick="cancelRenamePlan()">Annulla</button></span>';
+}
 function selectPlanClient(name){
   var q=String(name||"").trim().toLowerCase();
   var client=S.clients.find(function(c){return String(c.name||"").trim().toLowerCase()===q});
@@ -75,10 +95,11 @@ function viewPlans(){
   else{
     h+='<div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
     clientPlans.forEach(function(p){
-      h+="<tr><td><strong>"+esc(p.name)+"</strong></td>"
+      h+="<tr><td>"+planNameCell(p)+"</td>"
         +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
         +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
-        +'<button class="btn soft sm" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
+        +'<button class="btn soft sm" title="Rinomina piano" aria-label="Rinomina '+esc(p.name)+'" onclick="startRenamePlan(\''+p.id+'\')">✎</button> '
+        +'<button class="btn soft sm" title="Duplica piano" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
         +'<button class="btn danger sm" onclick="deletePlan(\''+p.id+'\')">Elimina</button></td></tr>';
     });
     h+="</table></div>";
@@ -86,10 +107,11 @@ function viewPlans(){
   if(templates.length){
     h+='<h3 style="margin-top:16px">Modelli</h3><div class="tblwrap"><table><tr><th>Nome</th><th class="hide-sm">Giornate</th><th class="hide-sm">Aggiornato</th><th></th></tr>';
     templates.forEach(function(p){
-      h+="<tr><td><strong>"+esc(p.name)+"</strong></td>"
+      h+="<tr><td>"+planNameCell(p)+"</td>"
         +'<td class="hide-sm">'+p.days.length+'</td><td class="hide-sm">'+fmtDate(p.updated)+'</td>'
         +'<td class="num"><button class="btn soft sm" onclick="openPlan(\''+p.id+'\')">Apri</button> '
-        +'<button class="btn soft sm" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
+        +'<button class="btn soft sm" title="Rinomina piano" aria-label="Rinomina '+esc(p.name)+'" onclick="startRenamePlan(\''+p.id+'\')">✎</button> '
+        +'<button class="btn soft sm" title="Duplica piano" onclick="duplicatePlan(\''+p.id+'\')">⧉</button> '
         +'<button class="btn soft sm" onclick="applyTemplate(\''+p.id+'\')">Usa per cliente</button> '
         +'<button class="btn danger sm" onclick="deletePlan(\''+p.id+'\')">Elimina</button></td></tr>';
     });
