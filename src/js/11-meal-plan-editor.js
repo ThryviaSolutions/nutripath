@@ -371,9 +371,9 @@ function foodSetIsSelected(mid,altId){
 /* Selezione delegata al documento, non al singolo blocco: se un campo
    grammi perde il fuoco e la scheda viene ridisegnata tra pressione e
    rilascio, il blocco originale sparisce e il normale click non arriva.
-   Un alimento non selezionato viene selezionato subito alla pressione;
-   uno già selezionato viene deselezionato solo al rilascio senza
-   trascinamento, così trascinarlo non lo deseleziona. */
+   La pressione registra soltanto il candidato; il clic completo
+   (pressione + rilascio senza trascinamento) seleziona al primo
+   clic e deseleziona al secondo. */
 document.addEventListener('pointerdown',function(event){
   NP_SUPPRESS_FOOD_CLICK=null;
   NP_FOOD_CLICK_CANDIDATE=null;
@@ -388,10 +388,6 @@ document.addEventListener('pointerdown',function(event){
   NP_FOOD_CLICK_CANDIDATE={mealId:mid,itemId:iid,altId:altId,x:event.clientX||0,y:event.clientY||0,
     pointerId:event.pointerId,shiftKey:!!event.shiftKey,fromInput:fromInput,
     wasSelected:wasSelected,wasSetSelected:wasSetSelected,dragged:false,handled:false};
-  if(!wasSelected&&!wasSetSelected){
-    selectCopyFood({type:'pointerdown',target:block,shiftKey:!!event.shiftKey,preventDefault:function(){},stopPropagation:function(){}},mid,iid,altId,true);
-    NP_FOOD_CLICK_CANDIDATE.handled=true;
-  }
 },true);
 document.addEventListener('dragstart',function(){
   if(NP_FOOD_CLICK_CANDIDATE)NP_FOOD_CLICK_CANDIDATE.dragged=true;
@@ -401,8 +397,8 @@ document.addEventListener('pointerup',function(event){
   if(!c)return;
   if(c.pointerId!==undefined&&event.pointerId!==undefined&&c.pointerId!==event.pointerId)return;
   var moved=Math.abs((event.clientX||0)-c.x)>8||Math.abs((event.clientY||0)-c.y)>8;
-  if(!c.handled&&!c.dragged&&!moved&&!c.fromInput&&(c.wasSelected||c.wasSetSelected)){
-    selectCopyFood({type:'pointerup',target:event.target,shiftKey:c.shiftKey,preventDefault:function(){},stopPropagation:function(){}},c.mealId,c.itemId,c.altId,true);
+  if(!c.dragged&&!moved){
+    selectCopyFood({type:'click-complete',target:event.target,shiftKey:c.shiftKey,preventDefault:function(){},stopPropagation:function(){}},c.mealId,c.itemId,c.altId,true);
     c.handled=true;
   }
   if(c.handled)NP_SUPPRESS_FOOD_CLICK={mealId:c.mealId,itemId:c.itemId,altId:c.altId};
