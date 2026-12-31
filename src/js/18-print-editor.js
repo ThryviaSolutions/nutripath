@@ -21,6 +21,19 @@ function selectPrintClient(name){
   if(UI.activePlan&&UI.openPlans.indexOf(UI.activePlan)<0)UI.openPlans.push(UI.activePlan);
   render();
 }
+function savePrintDefaults(){
+  var name=document.getElementById("print-studio-name");
+  var logo=document.getElementById("print-studio-logo");
+  var orientation=document.getElementById("print-orientation");
+  var layout=document.getElementById("print-layout");
+  var color=document.getElementById("print-color");
+  if(name)S.studio.name=name.value.trim()||"NutriPath";
+  if(logo)S.studio.logo=logo.value.trim()||"NP";
+  if(orientation)S.printSettings.orientation=orientation.value;
+  if(layout)S.printSettings.layout=layout.value;
+  if(color){S.printSettings.color=color.value;S.studio.color=color.value}
+  save();render();toast("Impostazioni di stampa salvate come predefinite");
+}
 function viewPrint(){
   var ps=S.printSettings;
   var client=printClientObj();
@@ -33,16 +46,16 @@ function viewPrint(){
       +'<datalist id="print-clients">'+S.clients.map(function(c){return '<option value="'+esc(c.name)+'"></option>'}).join("")+'</datalist>')
     +fld("Piano da stampare",'<select onchange="openPlanSilent(this.value)"'+(clientPlans.length?"":" disabled")+'>'
       +(clientPlans.length?clientPlans.map(function(p){return '<option value="'+p.id+'"'+(plan&&p.id===plan.id?" selected":"")+">"+esc(p.name)+"</option>"}).join(""):'<option>Nessun piano per questo cliente</option>')+"</select>")
-    +fld("Nome studio (intestazione)",'<input value="'+esc(S.studio.name)+'" onchange="S.studio.name=this.value;save();render()">')
-    +fld("Logo testuale (sigla)",'<input value="'+esc(S.studio.logo)+'" maxlength="4" onchange="S.studio.logo=this.value;save();render()">')
-    +fld("Orientamento",'<select onchange="S.printSettings.orientation=this.value;save();render()">'
+    +fld("Nome studio (intestazione)",'<input id="print-studio-name" value="'+esc(S.studio.name)+'" onchange="S.studio.name=this.value;save();render()">')
+    +fld("Logo testuale (sigla)",'<input id="print-studio-logo" value="'+esc(S.studio.logo)+'" maxlength="4" onchange="S.studio.logo=this.value;save();render()">')
+    +fld("Orientamento",'<select id="print-orientation" onchange="S.printSettings.orientation=this.value;save();render()">'
       +'<option value="portrait"'+(ps.orientation==="portrait"?" selected":"")+'>Verticale (A4)</option>'
       +'<option value="landscape"'+(ps.orientation==="landscape"?" selected":"")+">Orizzontale (A4)</option></select>")
-    +fld("Impaginazione",'<select onchange="S.printSettings.layout=this.value;save();render()">'
+    +fld("Impaginazione",'<select id="print-layout" onchange="S.printSettings.layout=this.value;save();render()">'
       +'<option value="griglia"'+(ps.layout==="griglia"?" selected":"")+'>Griglia (pasti affiancati)</option>'
       +'<option value="tabella"'+(ps.layout==="tabella"?" selected":"")+">Tabella (elenco completo)</option></select>")
-    +fld("Colore principale",'<input type="color" value="'+esc(ps.color)+'" onchange="S.printSettings.color=this.value;S.studio.color=this.value;save();render()">')
-    +'</div><button class="btn" onclick="printPlan()"'+(plan?"":" disabled")+'>Stampa / salva PDF</button> '
+    +fld("Colore principale",'<input id="print-color" type="color" value="'+esc(ps.color)+'" onchange="S.printSettings.color=this.value;S.studio.color=this.value;save();render()">')
+    +'</div><button class="btn soft" onclick="savePrintDefaults()">Salva come predefiniti</button> <button class="btn" onclick="printPlan()"'+(plan?"":" disabled")+'>Stampa / salva PDF</button> '
     +'<span class="small muted">Anteprima qui sotto, esattamente come verrà stampata.</span></section>';
   h+='<section class="card" style="margin-top:14px"><h2>Anteprima</h2><div style="border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;color:#111">'
     +(plan?planPrintHtml(plan):'<p>Nessun piano per questo cliente.</p>')+"</div></section>";
