@@ -58,6 +58,7 @@ button{font:inherit;cursor:pointer}
 .btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
 .btn.soft{background:var(--chip);color:var(--ink);box-shadow:none}
+.panzerotto-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 10px;padding:9px 14px;border:1px solid rgba(18,176,124,.45);border-radius:11px;background:linear-gradient(135deg,rgba(18,176,124,.16),rgba(8,127,91,.10));color:#8ff0c6;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s,color .15s,transform .08s}.panzerotto-btn:hover{background:linear-gradient(180deg,var(--accent),var(--brand));color:var(--onbrand)}.panzerotto-btn:active{transform:translateY(1px)}
 .btn.danger{background:transparent;color:var(--danger);border:1.5px solid var(--danger);box-shadow:none}
 .btn.sm{padding:5px 11px;min-height:34px;font-size:13px;border-radius:9px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -1122,7 +1123,7 @@ function renderNav(){
       h+='<button class="navbtn'+(UI.view===n[0]?" on":"")+'" onclick="goMain(\''+n[0]+'\')">'+icon(n[2])+(NP_DEMO&&n[0]==="account"?"Impostazioni DEMO":n[1])+"</button>";
     });
   });
-  h+='<div class="foot">'+langSelectorHtml()
+  h+='<div class="foot">'+langSelectorHtml()+'<a class="panzerotto-btn" href="https://buymeacoffee.com/sciascillo" target="_blank" rel="noopener">🥟 Buy me a Panzerotto</a>'
     +(NP_DEMO
       ?'<div class="acct-user"><span class="dot"></span><span><strong>DEMO</strong> · dati di esempio</span></div>':'')
     +'<button class="btn soft sm" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+"</button>"

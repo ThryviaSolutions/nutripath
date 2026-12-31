@@ -69,7 +69,7 @@ function renderNav(){
       h+='<button class="navbtn'+(UI.view===n[0]?" on":"")+'" onclick="goMain(\''+n[0]+'\')">'+icon(n[2])+(NP_DEMO&&n[0]==="account"?"Impostazioni DEMO":n[1])+"</button>";
     });
   });
-  h+='<div class="foot">'+langSelectorHtml()
+  h+='<div class="foot">'+langSelectorHtml()+'<a class="panzerotto-btn" href="https://buymeacoffee.com/sciascillo" target="_blank" rel="noopener">🥟 Buy me a Panzerotto</a>'
     +(NP_DEMO
       ?'<div class="acct-user"><span class="dot"></span><span><strong>DEMO</strong> · dati di esempio</span></div>':'')
     +'<button class="btn soft sm" onclick="toggleTheme()">'+(S.theme==="dark"?"Tema chiaro":"Tema scuro")+"</button>"

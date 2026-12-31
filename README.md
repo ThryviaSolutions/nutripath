@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <img src="social-preview.png" alt="NutriPath DEMO" width="760">
+  <a href="https://buymeacoffee.com/sciascillo" target="_blank" rel="noopener"><img alt="🥟 Buy me a Panzerotto" src="https://img.shields.io/badge/Buy_me_a_Panzerotto-087f5b?style=for-the-badge&logo=buymeacoffee&logoColor=12b07c"></a><br><br>
+<img src="social-preview.png" alt="NutriPath DEMO" width="760">
 </p>
 
 ---
